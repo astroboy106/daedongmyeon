@@ -387,7 +387,7 @@ const MK=new Map();
 function nmNpd(z){let v=256*2**z/360;try{const pj=NM.getProjection(),c=NM.getCenter(),A=pj.fromCoordToOffset(c),B=pj.fromCoordToOffset(new naver.maps.LatLng(c.lat(),c.lng()+.01)),t=(B.x-A.x)/.01;if(t>0&&isFinite(t))v=t}catch(e){}return v}
 function nmIdle(){const c=NM.getCenter();VW.lat=c.lat();VW.lng=c.lng();VW.s=nmNpd(NM.getZoom())/K;VW._ns={lat:VW.lat,lng:VW.lng,s:VW.s};if(NM._push)NM._push=0;else zoom='';
  document.querySelectorAll('.zoom [data-z]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.z===zoom));nmLabels()}
-function nmDraw(){const ns=VW._ns;if(!ns||Math.abs(VW.lat-ns.lat)>1e-7||Math.abs(VW.lng-ns.lng)>1e-7||Math.abs(VW.s/ns.s-1)>1e-4){
+function nmDraw(){const W=fig.clientWidth,H=fig.clientHeight;if(W&&H&&(nmBox._w!==W||nmBox._h!==H)){nmBox._w=W;nmBox._h=H;try{NM.setSize(new naver.maps.Size(W,H))}catch(e){}VW._ns=null}const ns=VW._ns;if(!ns||Math.abs(VW.lat-ns.lat)>1e-7||Math.abs(VW.lng-ns.lng)>1e-7||Math.abs(VW.s/ns.s-1)>1e-4){
   const zf=Math.log2(K*VW.s*360/256),z=Math.max(6,Math.min(21,zoom?Math.floor(zf+.15):Math.round(zf)));VW._ns={lat:VW.lat,lng:VW.lng,s:VW.s};NM._push=zoom?1:0;
   try{if(ns)NM.morph(new naver.maps.LatLng(VW.lat,VW.lng),z);else{NM.setCenter(new naver.maps.LatLng(VW.lat,VW.lng));NM.setZoom(z,false)}}catch(e){}}
  nmMarkers();document.querySelectorAll('.zoom [data-z]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.z===zoom))}
