@@ -368,6 +368,7 @@ window.navermap_authFailure=()=>{try{nmBox&&nmBox.remove()}catch(e){}NM=null;nmB
 function nmLoad(){if(!TILESOK||NM)return;const sc=document.createElement('script');sc.src='https://oapi.map.naver.com/openapi/v3/maps.js?ncpKeyId=515whdpttp&submodules=gl';
  sc.onload=()=>{try{nmBox=document.createElement('div');nmBox.id='nmap';tileBox.appendChild(nmBox);
   NM=new naver.maps.Map(nmBox,{center:new naver.maps.LatLng(VW.lat||37.54,VW.lng||127),zoom:12,draggable:false,pinchZoom:false,scrollWheel:false,keyboardShortcuts:false,disableDoubleTapZoom:true,disableDoubleClickZoom:true,disableTwoFingerTapZoom:true,disableKineticPan:true,zoomControl:false,mapDataControl:false,scaleControl:false,mapTypeControl:false,logoControl:true,minZoom:6,maxZoom:21,gl:true,background:'#f3f2ee'});
+  try{naver.maps.Event.addListener(NM,'init',()=>req());naver.maps.Event.addListener(NM,'tilesloaded',()=>{if(!NM._t1){NM._t1=1;req()}})}catch(_){}
   for(const im of tilePool.values())im.remove();tilePool.clear();const at=document.querySelector('.attr');if(at)at.hidden=true;draw();setTimeout(geoFix,1500)}catch(e){NM=null;if(nmBox)nmBox.remove();nmBox=null;toast('지도 오류: '+(e&&e.message||e));draw()}};
  document.head.appendChild(sc)}
 async function geoFix(){if(!(window.naver&&naver.maps.Service&&naver.maps.Service.geocode))return;
@@ -378,10 +379,11 @@ async function geoFix(){if(!(window.naver&&naver.maps.Service&&naver.maps.Servic
   await new Promise(r=>setTimeout(r,120))}
  if(n){try{localStorage.setItem('dm_geo',JSON.stringify(GEO))}catch(e){}draw()}
  if(todo.length)console.log('geoFix',n,'ok',fail,'fail')}
-function drawNaver(W,H){const pxDeg=K*VW.s;let zf=Math.max(6,Math.min(21,Math.log2(pxDeg*360/256)+(NM._zo||0)));
+function nmErr(pxDeg){try{const pj=NM.getProjection(),c=NM.getCenter(),A=pj.fromCoordToOffset(c),B=pj.fromCoordToOffset(new naver.maps.LatLng(c.lat(),c.lng()+.01)),v=(B.x-A.x)/.01;if(v>0&&isFinite(v))return Math.log2(pxDeg/v)}catch(e){}return 0}
+function drawNaver(W,H){const pxDeg=K*VW.s,zb=Math.log2(pxDeg*360/256);if(NM._zo==null)NM._zo=0;
  try{if(nmBox._w!==W||nmBox._h!==H){nmBox._w=W;nmBox._h=H;NM.setSize(new naver.maps.Size(W,H))}
-  NM.setZoom(zf,false);NM.setCenter(new naver.maps.LatLng(VW.lat,VW.lng));nmBox.style.transform='';
-  if(NM._zo==null){try{const pj=NM.getProjection(),A=pj.fromCoordToOffset(new naver.maps.LatLng(VW.lat,VW.lng)),B=pj.fromCoordToOffset(new naver.maps.LatLng(VW.lat,VW.lng+.01)),v=(B.x-A.x)/.01;if(v>0&&isFinite(v)){NM._zo=Math.log2(pxDeg/v);if(Math.abs(NM._zo)>.01){NM.setZoom(zf+NM._zo,false)}else NM._zo=0}}catch(e){NM._zo=0}}
+  NM.setCenter(new naver.maps.LatLng(VW.lat,VW.lng));NM.setZoom(Math.max(6,Math.min(21,zb+NM._zo)),false);nmBox.style.transform='';
+  for(let i=0;i<3;i++){const e=nmErr(pxDeg);if(Math.abs(e)<.003)break;NM._zo+=e;NM.setZoom(Math.max(6,Math.min(21,zb+NM._zo)),false)}
  }catch(e){if(!NM._er){NM._er=1;toast('지도 오류: '+(e&&e.message||e))}}}
 function drawTiles(W,H){const c=MY(VW.lat),pxDeg=K*VW.s;let zf=Math.log2(pxDeg*360/256);const used=new Set();
  for(const zt of [Math.max(0,Math.min(19,Math.round(zf)-1)),Math.max(0,Math.min(19,Math.round(zf)))]){const n=2**zt,ts=pxDeg*360/n;
