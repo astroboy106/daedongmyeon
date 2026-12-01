@@ -384,7 +384,7 @@ async function geoFix(){if(!(window.naver&&naver.maps.Service&&naver.maps.Servic
  if(n){try{localStorage.setItem('dm_geo',JSON.stringify(GEO))}catch(e){}draw()}
  if(todo.length)console.log('geoFix',n,'ok',fail,'fail')}
 const MK=new Map();
-function nmNpd(z){let v=256*2**z/360;try{const pj=NM.getProjection(),c=NM.getCenter(),A=pj.fromCoordToOffset(c),B=pj.fromCoordToOffset(new naver.maps.LatLng(c.lat(),c.lng()+.01)),t=(B.x-A.x)/.01;if(t>0&&isFinite(t))v=t}catch(e){}return v}
+function nmNpd(z){return 256*2**z/360}
 function nmIdle(){const c=NM.getCenter();VW.lat=c.lat();VW.lng=c.lng();VW.s=nmNpd(NM.getZoom())/K;VW._ns={lat:VW.lat,lng:VW.lng,s:VW.s};if(NM._push)NM._push=0;else zoom='';
  document.querySelectorAll('.zoom [data-z]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.z===zoom));nmLabels()}
 function nmDraw(){const W=fig.clientWidth,H=fig.clientHeight;if(W&&H&&(nmBox._w!==W||nmBox._h!==H)){nmBox._w=W;nmBox._h=H;try{NM.setSize(new naver.maps.Size(W,H))}catch(e){}VW._ns=null}const ns=VW._ns;if(!ns||Math.abs(VW.lat-ns.lat)>1e-7||Math.abs(VW.lng-ns.lng)>1e-7||Math.abs(VW.s/ns.s-1)>1e-4){
@@ -404,8 +404,8 @@ function nmMarkers(){const dk=fig.classList.contains('mapdark'),seen=new Set();
   m._sig=sig;m._pri=on?0:v?1:2;m._lw=(p.n.length+(a?2.5:0))*13+6}
  for(const[k,m]of MK)if(!seen.has(k)){m.setMap(null);MK.delete(k)}
  nmLabels()}
-function nmLabels(){if(!NM)return;let pj;try{pj=NM.getProjection()}catch(e){return}const L=[];
- for(const m of MK.values()){let o;try{o=pj.fromCoordToOffset(m.getPosition())}catch(e){continue}L.push({m,x:o.x,y:o.y})}
+function nmLabels(){if(!NM)return;const W=fig.clientWidth,H=fig.clientHeight,P=proj(W,H),L=[];
+ for(const m of MK.values()){const ps=m.getPosition();const[x,y]=P.f(ps.lat(),ps.lng());if(x<-80||y<-80||x>W+80||y>H+80)continue;L.push({m,x,y})}
  L.sort((a,b)=>a.m._pri-b.m._pri||a.y-b.y);const boxes=L.map(o=>[o.x-14,o.y-16,o.x+14,o.y+14]);
  for(const o of L){const w=o.m._lw,b=[o.x-w/2,o.y+18,o.x+w/2,o.y+38];const ok=!boxes.some(c=>b[0]<c[2]&&b[2]>c[0]&&b[1]<c[3]&&b[3]>c[1]);if(ok)boxes.push(b);
   const el=o.m.getElement&&o.m.getElement(),lb=el&&el.querySelector('.lb');if(lb)lb.style.display=ok?'':'none'}}
