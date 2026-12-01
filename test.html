@@ -370,9 +370,9 @@ addEventListener('error',e=>{if(!window._errT){window._errT=1;try{toast('오류:
 function nmLoad(){if(!TILESOK||NM)return;const sc=document.createElement('script');sc.src='https://oapi.map.naver.com/openapi/v3/maps.js?ncpKeyId=515whdpttp&submodules=gl';
  sc.onload=()=>{try{nmBox=document.createElement('div');nmBox.id='nmap';tileBox.appendChild(nmBox);
   NM=new naver.maps.Map(nmBox,{center:new naver.maps.LatLng(VW.lat||37.54,VW.lng||127),zoom:12,minZoom:6,maxZoom:21,keyboardShortcuts:false,zoomControl:false,mapDataControl:false,scaleControl:false,mapTypeControl:false,logoControl:true,tileTransition:true,tileSpare:2,background:'#f3f2ee',gl:true});
-  nmBox.style.pointerEvents='auto';svg.style.display='none';
+  nmBox.style.pointerEvents='auto';svg.style.pointerEvents='none';requestAnimationFrame(nmLoop);
   naver.maps.Event.addListener(NM,'idle',nmIdle);
-  naver.maps.Event.addListener(NM,'click',e=>{if(picking){const cb=picking;stopPick();cb(e.coord.lat(),e.coord.lng())}});
+  naver.maps.Event.addListener(NM,'click',e=>{if(picking){const cb=picking;stopPick();cb(e.coord.lat(),e.coord.lng());return}const W=fig.clientWidth,H=fig.clientHeight,P=proj(W,H),[tx,ty]=P.f(e.coord.lat(),e.coord.lng());let best=null,bd=26*26;for(const q of allPlaces()){const[x,y]=P.f(q.lat,q.lng),d=(x-tx)**2+(y-ty-4)**2;if(d<bd){bd=d;best=q}}if(best)openPlace(best.id)});
   for(const im of tilePool.values())im.remove();tilePool.clear();const at=document.querySelector('.attr');if(at)at.hidden=true;draw();setTimeout(geoFix,1500)}catch(e){NM=null;if(nmBox)nmBox.remove();nmBox=null;svg.style.display='';toast('지도 오류: '+(e&&e.message||e));draw()}};
  document.head.appendChild(sc)}
 async function geoFix(){if(!(window.naver&&naver.maps.Service&&naver.maps.Service.geocode))return;
@@ -385,12 +385,13 @@ async function geoFix(){if(!(window.naver&&naver.maps.Service&&naver.maps.Servic
  if(todo.length)console.log('geoFix',n,'ok',fail,'fail')}
 const MK=new Map();
 function nmNpd(z){return 256*2**z/360}
-function nmIdle(){const c=NM.getCenter();VW.lat=c.lat();VW.lng=c.lng();VW.s=nmNpd(NM.getZoom())/K;VW._ns={lat:VW.lat,lng:VW.lng,s:VW.s};if(NM._push)NM._push=0;else zoom='';
- document.querySelectorAll('.zoom [data-z]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.z===zoom));nmLabels()}
-function nmDraw(){const W=fig.clientWidth,H=fig.clientHeight;if(W&&H&&(nmBox._w!==W||nmBox._h!==H)){nmBox._w=W;nmBox._h=H;try{NM.setSize(new naver.maps.Size(W,H))}catch(e){}VW._ns=null}const ns=VW._ns;if(!ns||Math.abs(VW.lat-ns.lat)>1e-7||Math.abs(VW.lng-ns.lng)>1e-7||Math.abs(VW.s/ns.s-1)>1e-4){
+function nmIdle(){if(NM._push)NM._push=0;else zoom='';document.querySelectorAll('.zoom [data-z]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.z===zoom))}
+function nmRead(){const c=NM.getCenter(),z=+NM.getZoom();return{lat:c.lat(),lng:c.lng(),s:nmNpd(z)/K}}
+function nmLoop(){if(!NM)return;try{const m=nmRead(),l=NM._last;if(!l||Math.abs(m.lat-l.lat)>1e-9||Math.abs(m.lng-l.lng)>1e-9||Math.abs(m.s/l.s-1)>1e-6){NM._last=m;{let d=document.getElementById('dbg');if(!d){d=document.createElement('div');d.id='dbg';d.style.cssText='position:absolute;left:8px;top:64px;z-index:9;background:#000a;color:#fff;font:11px monospace;padding:2px 5px;border-radius:4px;pointer-events:none';fig.appendChild(d)}d.textContent='map z '+(+NM.getZoom()).toFixed(2)}VW.lat=m.lat;VW.lng=m.lng;VW.s=m.s;VW._ns={...m};draw()}}catch(e){}requestAnimationFrame(nmLoop)}
+function nmSync(){const W=fig.clientWidth,H=fig.clientHeight;if(W&&H&&(nmBox._w!==W||nmBox._h!==H)){nmBox._w=W;nmBox._h=H;try{NM.setSize(new naver.maps.Size(W,H))}catch(e){}}
+ const ns=VW._ns;if(!ns||Math.abs(VW.lat-ns.lat)>1e-7||Math.abs(VW.lng-ns.lng)>1e-7||Math.abs(VW.s/ns.s-1)>1e-4){
   const zf=Math.log2(K*VW.s*360/256),z=Math.max(6,Math.min(21,zoom?Math.floor(zf+.15):Math.round(zf)));VW._ns={lat:VW.lat,lng:VW.lng,s:VW.s};NM._push=zoom?1:0;
-  try{if(ns)NM.morph(new naver.maps.LatLng(VW.lat,VW.lng),z);else{NM.setCenter(new naver.maps.LatLng(VW.lat,VW.lng));NM.setZoom(z,false)}}catch(e){}}
- nmMarkers();document.querySelectorAll('.zoom [data-z]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.z===zoom))}
+  try{if(ns)NM.morph(new naver.maps.LatLng(VW.lat,VW.lng),z);else{NM.setCenter(new naver.maps.LatLng(VW.lat,VW.lng));NM.setZoom(z,false)}}catch(e){}}}
 function nmMarkers(){const dk=fig.classList.contains('mapdark'),seen=new Set();
  for(const p of allPlaces()){seen.add(p.id);const v=pv(p.id).length,a=avg(p.id),on=sel===p.id,pc=p.k==='jj'?'var(--pink)':p.k==='mm'?'var(--mil)':'var(--brass)',lab=esc(p.n)+(a?' '+a.toFixed(1):'');
   const sig=[v?1:0,a,on,pc,lab,dk,p.lat,p.lng].join('|');let m=MK.get(p.id);if(m&&m._sig===sig)continue;
@@ -424,7 +425,7 @@ function drawTiles(W,H){const c=MY(VW.lat),pxDeg=K*VW.s;let zf=Math.log2(pxDeg*3
    if(!im){im=new Image();im.decoding='async';im.alt='';im.draggable=false;im.style.zIndex=zt;im.onload=()=>im.classList.add('ok');im.src=`https://tile.openstreetmap.org/${zt}/${((tx%n)+n)%n}/${ty}.png`;tileBox.appendChild(im);tilePool.set(k,im)}
    const x=W/2+((tx/n*360-180)-VW.lng)*pxDeg,y=H/2-((180-ty/n*360)-c)*pxDeg;im.style.transform=`translate(${x.toFixed(2)}px,${y.toFixed(2)}px)`;im.style.width=im.style.height=(ts+.6).toFixed(2)+'px'}}
  for(const[k,im]of tilePool)if(!used.has(k)){im.remove();tilePool.delete(k)}}
-function draw(){const W=fig.clientWidth,H=fig.clientHeight;if(!W)return;const TILES=TILESOK&&navigator.onLine!==false;if(!TILES&&tilePool.size){for(const im of tilePool.values())im.remove();tilePool.clear()}if(!(VW.s>0)||!isFinite(VW.s)||!isFinite(VW.lat)||!isFinite(VW.lng))fitZ(zoom||'s');if(NM){try{nmDraw()}catch(e){if(!NM._err){NM._err=1;toast('마커 오류: '+(e&&e.message||e))}}return}const P=proj(W,H),km=K*VW.s/(111.32*Math.cos(VW.lat*D2R));if(TILES){if(NM)drawNaver(W,H);else drawTiles(W,H)}const PS=TILES?Math.max(km<5?.8:1.0,Math.min(3.5,1.2*Math.sqrt(km/300))):(km<5?.8:1.2);
+function draw(){const W=fig.clientWidth,H=fig.clientHeight;if(!W)return;const TILES=TILESOK&&navigator.onLine!==false;if(!TILES&&tilePool.size){for(const im of tilePool.values())im.remove();tilePool.clear()}if(!(VW.s>0)||!isFinite(VW.s)||!isFinite(VW.lat)||!isFinite(VW.lng))fitZ(zoom||'s');if(NM){try{nmSync()}catch(e){if(!NM._err){NM._err=1;toast('지도 오류: '+(e&&e.message||e))}}}const P=proj(W,H),km=K*VW.s/(111.32*Math.cos(VW.lat*D2R));if(TILES&&!NM)drawTiles(W,H);const PS=TILES?Math.max(km<5?.8:1.0,Math.min(3.5,1.2*Math.sqrt(km/300))):(km<5?.8:1.2);
  const inV=([x,y],m=60)=>x>-m&&x<W+m&&y>-m&&y<H+m;
  const pl=p=>p.map(q=>P.f(q[0],q[1]).map(n=>n.toFixed(1)).join(',')).join(' ');
  let h='';if(!TILES){h=`<rect width="${W}" height="${H}" fill="var(--water)"/><polygon points="${pl(KOR)}" fill="var(--land)" stroke="var(--case)" stroke-width="1"/><polygon points="${pl(YEONGDO)}" fill="var(--land)" stroke="var(--case)" stroke-width="1"/>`;{const[jx,jy]=P.f(33.38,126.55);h+=`<ellipse cx="${jx.toFixed(1)}" cy="${jy.toFixed(1)}" rx="${(37*km).toFixed(1)}" ry="${(17*km).toFixed(1)}" fill="var(--land)" stroke="var(--case)"/>`}
