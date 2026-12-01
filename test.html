@@ -379,11 +379,11 @@ async function geoFix(){if(!(window.naver&&naver.maps.Service&&naver.maps.Servic
   await new Promise(r=>setTimeout(r,120))}
  if(n){try{localStorage.setItem('dm_geo',JSON.stringify(GEO))}catch(e){}draw()}
  if(todo.length)console.log('geoFix',n,'ok',fail,'fail')}
-function nmErr(pxDeg){try{const pj=NM.getProjection(),c=NM.getCenter(),A=pj.fromCoordToOffset(c),B=pj.fromCoordToOffset(new naver.maps.LatLng(c.lat(),c.lng()+.01)),v=(B.x-A.x)/.01;if(v>0&&isFinite(v))return Math.log2(pxDeg/v)}catch(e){}return 0}
-function drawNaver(W,H){const pxDeg=K*VW.s,zb=Math.log2(pxDeg*360/256);if(NM._zo==null)NM._zo=0;
+function drawNaver(W,H){const pxDeg=K*VW.s,zt=Math.max(6,Math.min(21,Math.log2(pxDeg*360/256)));
  try{if(nmBox._w!==W||nmBox._h!==H){nmBox._w=W;nmBox._h=H;NM.setSize(new naver.maps.Size(W,H))}
-  NM.setCenter(new naver.maps.LatLng(VW.lat,VW.lng));NM.setZoom(Math.max(6,Math.min(21,zb+NM._zo)),false);nmBox.style.transform='';
-  for(let i=0;i<3;i++){const e=nmErr(pxDeg);if(Math.abs(e)<.003)break;NM._zo+=e;NM.setZoom(Math.max(6,Math.min(21,zb+NM._zo)),false)}
+  NM.setCenter(new naver.maps.LatLng(VW.lat,VW.lng));NM.setZoom(zt,false);nmBox.style.transform='';
+  let d=document.getElementById('dbg');if(!d){d=document.createElement('div');d.id='dbg';d.style.cssText='position:absolute;left:8px;top:64px;z-index:9;background:#000a;color:#fff;font:11px monospace;padding:2px 5px;border-radius:4px;pointer-events:none';fig.appendChild(d)}
+  d.textContent='z '+zt.toFixed(2)+' / map '+(+NM.getZoom()).toFixed(2);
  }catch(e){if(!NM._er){NM._er=1;toast('지도 오류: '+(e&&e.message||e))}}}
 function drawTiles(W,H){const c=MY(VW.lat),pxDeg=K*VW.s;let zf=Math.log2(pxDeg*360/256);const used=new Set();
  for(const zt of [Math.max(0,Math.min(19,Math.round(zf)-1)),Math.max(0,Math.min(19,Math.round(zf)))]){const n=2**zt,ts=pxDeg*360/n;
