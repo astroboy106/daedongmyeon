@@ -392,11 +392,13 @@ function pzInit(){const ov=document.createElement('div');ov.id='pzov';ov.style.c
  const end=()=>{if(!PZ)return;PZ.done=1;const t=PZ.t=setTimeout(pzHide,1500);naver.maps.Event.once(NM,'idle',()=>setTimeout(pzHide,60))};
  fig.addEventListener('touchstart',e=>{if(!NM||e.touches.length!==2)return;try{const g=pts(e),W=fig.clientWidth,H=fig.clientHeight,c=NM.getCenter(),s0=nmNpd(NM.getZoom())/K,cy=MY(c.lat()),items=[];
    ov.innerHTML='';for(const[id,m]of MK){const ps=m.getPosition(),x=W/2+(ps.lng()-c.lng())*K*s0,y=H/2-(MY(ps.lat())-cy)*K*s0;if(x<-120||y<-120||x>W+120||y>H+120)continue;const el=m.getElement&&m.getElement();if(!el)continue;const cl=el.cloneNode(true);cl.style.position='absolute';cl.style.left='0';cl.style.top='0';cl.style.zIndex=m._pri===0?3:m._pri===1?2:1;ov.appendChild(cl);items.push({cl,x,y})}
-   clearTimeout(PZ&&PZ.t);PZ={g0:g,items};pzMove(g);ov.style.display=''}catch(_){}},{capture:true,passive:true});
+   clearTimeout(PZ&&PZ.t);const fr=fig.getBoundingClientRect();let ref=null,ba=0;for(const im of nmBox.querySelectorAll('img')){const r=im.getBoundingClientRect();if(r.width<64||r.right<fr.left||r.left>fr.right||r.bottom<fr.top||r.top>fr.bottom)continue;const ar=r.width*r.height;if(ar>ba){ba=ar;ref=im}}
+   PZ={g0:g,g:g,items,ref,r0:ref&&ref.getBoundingClientRect(),fr};pzMove(g);ov.style.display='';requestAnimationFrame(pzLoop)}catch(_){}},{capture:true,passive:true});
  fig.addEventListener('touchmove',e=>{if(!PZ||PZ.done||e.touches.length!==2)return;pzMove(pts(e))},{capture:true,passive:true});
  fig.addEventListener('touchend',e=>{if(PZ&&!PZ.done&&e.touches.length<2)end()},{capture:true,passive:true});
  fig.addEventListener('touchcancel',()=>end(),{capture:true,passive:true})}
-function pzMove(g){const k=g.d/PZ.g0.d,g0=PZ.g0;for(const o of PZ.items){const x=g.x+(o.x-g0.x)*k,y=g.y+(o.y-g0.y)*k;o.cl.style.transform=`translate(${x-22}px,${y-22}px)`}}
+function pzLoop(){if(!PZ)return;pzMove(PZ.g);requestAnimationFrame(pzLoop)}
+function pzMove(g){if(!PZ)return;PZ.g=g;const R=PZ.ref,r0=PZ.r0;if(R&&R.isConnected&&r0){const r=R.getBoundingClientRect();if(r.width>0){const k=r.width/r0.width,fr=PZ.fr,ox=r.left-fr.left,oy=r.top-fr.top,o0x=r0.left-fr.left,o0y=r0.top-fr.top;for(const o of PZ.items){const x=ox+(o.x-o0x)*k,y=oy+(o.y-o0y)*k;o.cl.style.transform=`translate(${x-22}px,${y-22}px)`}return}}const k=g.d/PZ.g0.d,g0=PZ.g0;for(const o of PZ.items){const x=g.x+(o.x-g0.x)*k,y=g.y+(o.y-g0.y)*k;o.cl.style.transform=`translate(${x-22}px,${y-22}px)`}}
 function pzHide(){const ov=document.getElementById('pzov');if(ov){ov.style.display='none';ov.innerHTML=''}if(PZ)clearTimeout(PZ.t);PZ=null}
 function nmIdle(){const c=NM.getCenter();VW.lat=c.lat();VW.lng=c.lng();VW.s=nmNpd(NM.getZoom())/K;VW._ns={lat:VW.lat,lng:VW.lng,s:VW.s};if(NM._push)NM._push=0;else zoom='';
  document.querySelectorAll('.zoom [data-z]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.z===zoom));nmLabels()}
