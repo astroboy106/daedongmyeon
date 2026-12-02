@@ -421,7 +421,9 @@ function nmMarkers(){const dk=fig.classList.contains('mapdark'),seen=new Set();
   m._sig=sig;m._pri=on?0:v?1:2;m._lw=(p.n.length+(a?2.5:0))*13+6}
  for(const[k,m]of MK)if(!seen.has(k)){m.setMap(null);MK.delete(k)}
  nmLabels()}
-function nmLabels(){if(!NM)return;const W=fig.clientWidth,H=fig.clientHeight,P=proj(W,H),L=[];
+function nmLabels(){if(!NM)return;try{let d=document.getElementById('dbg');if(!d){d=document.createElement('div');d.id='dbg';d.style.cssText='position:absolute;left:8px;top:64px;z-index:9;background:#000c;color:#fff;font:11px monospace;padding:3px 6px;border-radius:4px;pointer-events:none;white-space:pre';fig.appendChild(d)}
+ let n=0,v=0,info='';for(const m of MK.values()){const el=m.getElement&&m.getElement();const lb=el&&el.querySelector('.lb');if(!lb)continue;n++;lb.style.display='';const r=lb.getBoundingClientRect();if(r.width>0)v++;if(!info){const cs=getComputedStyle(lb),pe=el.getBoundingClientRect();info=' lb '+Math.round(r.width)+'x'+Math.round(r.height)+' el '+Math.round(pe.width)+'x'+Math.round(pe.height)+' ov '+getComputedStyle(el).overflow+' fs '+cs.fontSize+' op '+cs.opacity+' vis '+cs.visibility}}
+ d.textContent='lb '+n+' sized '+v+info}catch(e){toast('dbg '+e.message)}return;const W=fig.clientWidth,H=fig.clientHeight,P=proj(W,H),L=[];
  for(const m of MK.values()){const ps=m.getPosition();const[x,y]=P.f(ps.lat(),ps.lng());if(x<-80||y<-80||x>W+80||y>H+80)continue;L.push({m,x,y})}
  L.sort((a,b)=>a.m._pri-b.m._pri||a.y-b.y);const boxes=L.map(o=>[o.x-14,o.y-16,o.x+14,o.y+14]);
  for(const o of L){const w=o.m._lw,b=[o.x-w/2,o.y+18,o.x+w/2,o.y+38];const ok=!boxes.some(c=>b[0]<c[2]&&b[2]>c[0]&&b[1]<c[3]&&b[3]>c[1]);if(ok)boxes.push(b);
