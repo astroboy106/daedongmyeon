@@ -53,6 +53,7 @@ html,body{touch-action:pan-y;overscroll-behavior:none}
 @media(max-width:600px){.logo img{height:40px}}
 #gate{position:fixed;inset:0;z-index:80;background:#000;display:flex;align-items:center;justify-content:center;color:#ffffff99;font:500 15px 'Noto Sans KR',sans-serif;letter-spacing:.15em;cursor:pointer}#gate[hidden]{display:none}
 #intro{position:fixed;inset:0;z-index:70;background:#000;display:flex;align-items:center;justify-content:center;transition:opacity .3s}#intro.out{opacity:0;pointer-events:none}#intro[hidden]{display:none}
+#intro .tap{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom,0px) + 7vh);text-align:center;font:500 13px/1 'Noto Sans KR',sans-serif;letter-spacing:.18em;color:#fff;opacity:.7;pointer-events:none;animation:tapB 1.6s ease-in-out infinite}@keyframes tapB{0%,100%{opacity:.25}50%{opacity:.8}}
 #introV{width:100%;max-height:100%;object-fit:contain;display:block}
 #intro .spr{width:270px;height:280px;background:url(intro.png?v=1) 0 0/800% 100% no-repeat;image-rendering:auto}
 #splash{position:fixed;inset:0;z-index:60;background:#fff;display:flex;align-items:center;justify-content:center;transition:opacity .35s}
@@ -107,7 +108,7 @@ textarea.in{min-height:90px;resize:vertical}
 @media(max-width:600px){header h1{font-size:30px}}
 @media(prefers-reduced-motion:no-preference){.panel{animation:up .22s ease-out}@keyframes up{from{transform:translateY(30px);opacity:.4}}}
 </style></head><body>
-<div id="gate" hidden></div><div id="intro" aria-hidden="true"><video id="introV" src="intro.mp4?v=8" muted playsinline webkit-playsinline preload="auto"></video><div class="spr" hidden></div></div>
+<div id="gate" hidden></div><div id="intro" aria-hidden="true"><video id="introV" src="intro.mp4?v=8" muted playsinline webkit-playsinline preload="auto"></video><div class="spr" hidden></div><div class="tap">화면을 탭하면 입장</div></div>
 <div id="splash" role="dialog" aria-label="대동면지도 시작 화면"><div class="sptop" aria-hidden="true"></div><div class="sp"><img src="splash_t.jpg?v=3" alt="대동면지도 - 냉면 마니아들을 위한 맛집 탐방 여정"><button id="spStart">시작</button></div><div class="spcr">astroboy_zeOn presents<br>v<span style="margin-left:.13em">1.01</span></div></div>
 <header><h1 class="logo"><img src="logo.png?v=2" alt="대동면지도" width="135" height="46"></h1><div class="stat" id="stat"></div><button id="muteB" aria-label="음악 끄기"></button></header>
 <div class="mapwrap"><div class="fig" id="fig"><div id="tiles" aria-hidden="true"></div><div class="attr">© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a></div><svg id="map" aria-label="평양냉면집 약도"></svg></div>
