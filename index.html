@@ -546,9 +546,9 @@ let tp=null;const tdist=t=>Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1
 const mapPt=t=>{const r=svg.getBoundingClientRect();const mx=(t[0].clientX+t[1].clientX)/2-r.left,my=(t[0].clientY+t[1].clientY)/2-r.top;if(mx>=0&&my>=0&&mx<=r.width&&my<=r.height)return[mx,my];const p=sel&&allPlaces().find(q=>q.id===sel);if(p){const[x,y]=proj(r.width,r.height).f(p.lat,p.lng);if(x>0&&y>0&&x<r.width&&y<r.height)return[x,y]}return[r.width/2,r.height/2]};
 const inMap=e=>[...e.touches].every(t=>fig.contains(t.target));
 document.addEventListener('touchstart',e=>{if(e.touches.length>1){e.preventDefault();tp=inMap(e)?null:tdist(e.touches)}},{passive:false});
-document.addEventListener('touchmove',e=>{if(e.touches.length>1){e.preventDefault();if(tp==null||inMap(e))return;const d=tdist(e.touches),[x,y]=mapPt(e.touches);zoomAt(x,y,d/tp);tp=d}},{passive:false});
+document.addEventListener('touchmove',e=>{if(e.touches.length>1)e.preventDefault()},{passive:false});
 document.addEventListener('touchend',e=>{if(e.touches.length<2)tp=null},{passive:true});
-document.addEventListener('wheel',e=>{if(e.ctrlKey&&!fig.contains(e.target)){e.preventDefault();zoomAt(fig.clientWidth/2,fig.clientHeight/2,Math.exp(-e.deltaY*.01))}},{passive:false});
+document.addEventListener('wheel',e=>{if(e.ctrlKey&&!fig.contains(e.target))e.preventDefault()},{passive:false});
 document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&['+','=','-','0'].includes(e.key)){e.preventDefault();if(e.key!=='0')zoomAt(fig.clientWidth/2,fig.clientHeight/2,e.key==='-'?1/1.5:1.5)}});
 document.querySelectorAll('.zoom').forEach(z=>z.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.dataset.dk!=null)return;if(b.dataset.z){fitZ(b.dataset.z);draw()}else zoomAt(fig.clientWidth/2,fig.clientHeight/2,b.dataset.f==='in'?1.8:1/1.8)}));
 function startPick(cb){picking=cb;$('#hint').classList.add('on');closeSheet();fig.scrollIntoView({behavior:'smooth',block:'center'})}
@@ -599,7 +599,7 @@ function visitForm(v){const d={date:new Date(Date.now()+324e5).toISOString().sli
  <div class="thumbs">${d.photos.map((p,i)=>`<div><img src="${img(p)}" alt="" data-set="${esc(d.photos.join(','))}" data-i="${i}"><button type="button" data-rp="${esc(p)}" aria-label="사진 빼기">×</button></div>`).join('')}${busy?'<div class="note">사진 올리는 중…</div>':''}</div>
  <div class="bar" style="margin-top:20px">${d.id?`<button class="btn warn" data-del>${armed?'한 번 더 누르면 삭제':'삭제'}</button>`:'<span></span>'}<button class="btn pri" data-save ${busy?'disabled':''}>저장</button></div>`);
   const grab=()=>{d.date=$('#fd').value;d.price=$('#fp').value.replace(/\D/g,'');d.menu=$('#fm').value.trim();d.memo=$('#fmemo').value;d.again=$('#fa').checked};
-  panel.querySelector('[data-x]').onclick=closeSheet;panel.querySelector('[data-x2]').onclick=closeSheet;
+  panel.querySelector('[data-x]').onclick=closeSheet;
   panel.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{grab();d.score=+b.dataset.s;paint()});
   panel.querySelectorAll('.seg').forEach(s=>s.onclick=e=>{const b=e.target.closest('button');if(!b)return;grab();const n=+b.dataset.n;d[s.dataset.k]=d[s.dataset.k]===n?0:n;paint()});
   panel.querySelectorAll('[data-rp]').forEach(b=>b.onclick=()=>{grab();d.photos=d.photos.filter(p=>p!==b.dataset.rp);paint()});
@@ -700,7 +700,7 @@ const nrm=s=>(s||'').replace(/\s+/g,'').replace(/본점$/,'').toLowerCase();
 function dist(a,b,c,d){const R=6371e3,r=Math.PI/180,x=(d-b)*r*Math.cos((a+c)/2*r),y=(c-a)*r;return Math.hypot(x,y)*R}
 function geoAddr(q){return new Promise(res=>{try{naver.maps.Service.geocode({query:q},(st,r)=>{try{const a=r.v2.addresses[0];if(!a)return res(null);res({lat:+a.y,lng:+a.x,a:(a.roadAddress||a.jibunAddress||q).replace(/^(서울특별시|부산광역시|인천광역시|대구광역시|광주광역시|대전광역시|울산광역시)/,m=>m.slice(0,2))})}catch(e){res(null)}})}catch(e){res(null)}})}
 function likeForm(){const L={n:'',ad:'',k:'',lat:null,lng:null,a:'',st:'wait'};
- const paint=()=>{openSheet(`<div class="lkh"><img src="like.png?v=1" alt=""><div><h2>난 좋았어!</h2><div class="sub">지금 있는 냉면집을 올려 주세요</div></div><button class="btn lkx" data-x2>닫기</button></div>
+ const paint=()=>{openSheet(`<div class="lkh"><img src="like.png?v=1" alt=""><div><h2>난 좋았어!</h2><div class="sub">지금 있는 냉면집을 지도에 올려 주세요</div></div></div>
  <div class="lkloc ${L.st==='ok'?'ok':L.st==='no'?'no':''}">● ${L.st==='ok'?'현재 위치 확인됨'+(L.a?' · '+esc(L.a):''):L.st==='no'?'위치를 확인할 수 없어요':'현재 위치 확인 중'}</div>
  <label class="f" for="lkn">면옥 이름</label><input class="in" id="lkn" value="${esc(L.n)}" placeholder="예: 을지면옥" maxlength="30">
  <label class="f" for="lka">면옥 주소</label><input class="in" id="lka" value="${esc(L.ad)}" placeholder="예: 서울 중구 을지로 118" maxlength="60"><div class="lkhint">주소 위치와 지금 위치가 50m 안이어야 올릴 수 있어요</div>
@@ -710,7 +710,7 @@ function likeForm(){const L={n:'',ad:'',k:'',lat:null,lng:null,a:'',st:'wait'};
   panel.classList.add('likep');
   const grab=()=>{L.n=$('#lkn').value.trim();L.ad=$('#lka').value.trim()};
   panel.querySelectorAll('[data-kd]').forEach(b=>b.onclick=()=>{grab();L.k=b.dataset.kd;L.kset=1;paint()});
-  panel.querySelector('[data-alt]').onclick=()=>placeForm({});panel.querySelector('[data-x]').onclick=closeSheet;panel.querySelector('[data-x2]').onclick=closeSheet;
+  panel.querySelector('[data-alt]').onclick=()=>placeForm({});panel.querySelector('[data-x]').onclick=closeSheet;
   panel.querySelector('[data-go]').onclick=async()=>{grab();
    if(L.st!=='ok')return toast('면옥 안에서 위치를 확인해야 올릴 수 있어요');
    if(!L.n)return toast('면옥 이름을 적어 주세요');if(BAD.test(L.n))return toast('면옥 이름을 다시 확인해 주세요');
