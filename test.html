@@ -121,7 +121,7 @@ textarea.in{min-height:90px;resize:vertical}
 .rkr .nm{flex:1;min-width:0}.rkr .nm b{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rkr .nm small{color:var(--soft);font-size:12px}
 .rkr .c{font:800 17px "Nanum Myeongjo",serif;white-space:nowrap}.rkr .c small{font:400 11px "Noto Sans KR";color:var(--soft);margin-left:2px}.rkr .c img{width:18px;height:17px;image-rendering:pixelated;vertical-align:-2px;margin-right:4px}
 .rkr .kd{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;vertical-align:1px}
-.rkr.rkme{background:var(--buck);border-radius:12px;border:none;margin-top:6px;padding:11px 10px}
+.rkr.t1{background:light-dark(#fbf1cf,#3a3018)}.rkr.t2{background:light-dark(#eef1f5,#2a2e34)}.rkr.t3{background:light-dark(#f7e3d2,#3a2a1e)}.rkr.t1,.rkr.t2,.rkr.t3{border-radius:12px;border-bottom:0;margin-bottom:4px;padding-left:10px;padding-right:10px}.rkr.rkme{background:var(--buck);border-radius:12px;border:none;margin-top:6px;padding:11px 10px}
 </style></head><body>
 <div id="gate" hidden></div><div id="intro" aria-hidden="true"><video id="introV" src="intro.mp4?v=8" muted playsinline webkit-playsinline preload="auto"></video><div class="spr" hidden></div><div class="tap">화면을 탭하면 입장</div></div>
 <div id="splash" role="dialog" aria-label="대동면지도 시작 화면"><div class="sptop" aria-hidden="true"></div><div class="sp"><img src="splash_t.jpg?v=3" alt="대동면지도 - 냉면 마니아들을 위한 맛집 탐방 여정"><button id="spStart">시작</button></div><div class="spcr">astroboy_zeOn presents<br>v<span style="margin-left:.13em">1.01</span></div></div>
@@ -629,7 +629,7 @@ function rankView(m){
   h+=L.length?L.map((o,i)=>`<button class="rkr" data-id="${esc(o.p.id)}"><span class="n">${i+1}</span><span class="nm"><b><span class="kd" style="background:${KC(o.p.k)}"></span>${esc(o.p.n)}</b><small>발견 ${esc(o.f)}</small></span><span class="c"><img src="${BOWL}" alt="">${o.c.toLocaleString()}<small>그릇</small></span></button>`).join(''):'<div class="empty">이 조건의 가게가 아직 없어요</div>';
  }else{
   const U=[['냉면소년',38,1204],['진주사람',27,880],['부산밀면',21,640],['메밀향',15,402],['평냉일기',12,333],['을지로냉면',9,251],['육수한모금',8,190],['면스플레인',6,141],['동치미국물',5,120],['수육한점',4,96]];
-  h+=`<div class="note" style="margin:0 0 4px">그릇을 받은 등록 가게 수 기준</div>`+U.map((u,i)=>`<div class="rkr">${i<3?`<img class="aj" src="rk${i+1}.png?v=2" alt="${i+1}위">`:`<span class="n">${i+1}</span>`}<span class="nm"><b>${esc(u[0])}</b>${i<3?`<small>${['금','은','동'][i]}그릇 · 받은 그릇 ${u[2].toLocaleString()}</small>`:''}</span><span class="c">${u[1]}<small>곳</small></span></div>`).join('');
+  h+=`<div class="note" style="margin:0 0 4px">그릇을 받은 등록 가게 수 기준</div>`+U.map((u,i)=>`<div class="rkr${i<3?' t'+(i+1):''}">${i<3?`<img class="aj" src="rk${i+1}.png?v=2" alt="${i+1}위">`:`<span class="n">${i+1}</span>`}<span class="nm"><b>${esc(u[0])}</b>${i<3?`<small>${['금','은','동'][i]}그릇 · 받은 그릇 ${u[2].toLocaleString()}</small>`:''}</span><span class="c">${u[1]}<small>곳</small></span></div>`).join('');
   const myR=U.filter(u=>u[1]>myN).length+1;
   h+=`<div class="rkr rkme"><span class="n" style="font:700 14px 'Noto Sans KR'">나</span><span class="nm"><b>${esc(NICK())} · ${myR}위</b><small>받은 그릇 0</small></span><span class="c">${myN}<small>곳</small></span></div>`;
  }
