@@ -113,7 +113,7 @@ textarea.in{min-height:90px;resize:vertical}
 .lkloc{display:flex;align-items:center;gap:8px;border-radius:12px;padding:10px 12px;font-size:14px;font-weight:600;margin-bottom:6px;background:var(--buck);color:var(--soft)}.lkloc.ok{background:light-dark(#eef6ef,#1d2a20);color:var(--mil)}.lkloc.no{color:var(--pink)}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}.chips button{border:1px solid var(--line);border-radius:999px;padding:0 12px;min-height:34px;font-size:14px}.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .lkgo{width:100%;margin-top:22px;min-height:52px;font-size:17px}
-.lkalt{display:block;margin:14px auto 0;font-size:13px;color:var(--soft);text-decoration:underline;min-height:32px}
+.lkhint{font-size:13px;color:var(--soft);margin-top:6px}.lkalt{display:block;margin:14px auto 0;font-size:13px;color:var(--soft);text-decoration:underline;min-height:32px}
 .rkt{display:flex;gap:6px;margin:6px 0 10px}.rkt button{padding:0 16px;border:1px solid var(--line);border-radius:999px;font-size:15px;min-height:38px}.rkt button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .rkf{display:flex;gap:6px;flex-wrap:nowrap;overflow-x:auto;margin-bottom:4px;scrollbar-width:none}.rkf button{flex:none;border:1px solid var(--line);border-radius:999px;padding:0 11px;min-height:30px;font-size:13px;color:var(--soft)}.rkf button[aria-pressed=true]{color:var(--ink);border-color:var(--ink);font-weight:700}
 .rkr{display:flex;align-items:center;gap:12px;padding:11px 2px;border:0;border-bottom:1px solid var(--line);border-radius:0;width:100%;text-align:left;background:none;min-height:0}
@@ -138,7 +138,7 @@ body{font-size:17px}.stat{font-size:15px;font-weight:600}.zoom button{font-size:
 <div class="zoom" role="group" aria-label="지도 범위"><button data-z="k">전국</button><button data-z="s">서울</button><button data-z="a">수도권</button><button data-z="b">부산</button></div><div class="zoom zr" role="group" aria-label="확대 축소"><button data-f="in" aria-label="확대">＋</button><button data-f="out" aria-label="축소">－</button><button data-dk aria-label="지도 다크모드" id="dkB">☾</button></div>
 <div class="legend"><span><i style="border-color:var(--brass)"></i>평양</span><span><i style="border-color:var(--pink)"></i>진주</span><span><i style="border-color:var(--mil)"></i>밀면</span><span><i style="border-color:var(--mak)"></i>막국수</span><span><img id="lgBowl" alt="" style="width:16px;height:15px;image-rendering:pixelated;vertical-align:-3px;margin-right:3px">방문</span></div><div class="hint" id="hint"><span>지도에서 위치를 탭하세요</span><button id="hintX">취소</button></div></div>
 <section class="info" id="info" hidden></section>
-<div class="tabs" role="tablist"><button role="tab" data-t="list" aria-selected="true">가게</button><button role="tab" data-t="log" aria-selected="false">내 면생활</button><button role="tab" data-t="rank" aria-selected="false">순위</button><button class="add" id="addPlace">난 좋았어!</button></div>
+<div class="tabs" role="tablist"><button role="tab" data-t="list" aria-selected="true">면옥</button><button role="tab" data-t="log" aria-selected="false">내 면생활</button><button role="tab" data-t="rank" aria-selected="false">순위</button><button class="add" id="addPlace">난 좋았어!</button></div>
 <main id="main"></main>
 <div class="sheet" id="sheet"><div class="panel" id="panel" role="dialog" aria-modal="true"></div></div>
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="사진 크게 보기"><img id="lbImg" alt=""><button class="lbx" id="lbX" aria-label="닫기">×</button><button class="lbn lbp" id="lbP" aria-label="이전 사진">‹</button><button class="lbn lbq" id="lbN" aria-label="다음 사진">›</button><div class="lbc" id="lbC"></div></div>
@@ -546,14 +546,14 @@ function stopPick(){picking=null;$('#hint').classList.remove('on')}
 $('#hintX').onclick=()=>{const d=draft;stopPick();if(d)placeForm(d)};
 function stat(){const vp=new Set(visits.map(v=>v.pid)).size;$('#stat').innerHTML=`방문 <b>${vp}</b>/${allPlaces().length}곳 · 기록 <b>${visits.length}</b>`}
 function listRes(){const r=$('#res');if(!r)return;const qq=q.trim().replace(/\s+/g,'');const L=allPlaces().filter(p=>!qq||(p.n+p.a+(KN(p.k))).replace(/\s+/g,'').includes(qq)).sort((a,b)=>(avg(b.id)??-1)-(avg(a.id)??-1)||a.n.localeCompare(b.n,'ko'));
- r.innerHTML=L.length?L.map(p=>{const a=avg(p.id),n=pv(p.id).length;return`<button class="row" data-id="${esc(p.id)}">${n?`<img class="vb" src="${BOWL}" alt="방문">`:`<span style="border-color:${KC(p.k)}" class="dot ${p.k||''}"></span>`}<span class="t"><div>${esc(p.n)}</div><div>${(p.k?KN(p.k)+' · ':'')}${esc(p.a)}${n?` · ${n}번 방문`:''}</div></span>${a?`<span class="score">${a.toFixed(1)}<small>/5</small></span>`:''}</button>`}).join(''):'<div class="empty">찾는 가게가 없습니다. + 가게로 추가하세요.</div>'}
+ r.innerHTML=L.length?L.map(p=>{const a=avg(p.id),n=pv(p.id).length;return`<button class="row" data-id="${esc(p.id)}">${n?`<img class="vb" src="${BOWL}" alt="방문">`:`<span style="border-color:${KC(p.k)}" class="dot ${p.k||''}"></span>`}<span class="t"><div>${esc(p.n)}</div><div>${(p.k?KN(p.k)+' · ':'')}${esc(p.a)}${n?` · ${n}번 방문`:''}</div></span>${a?`<span class="score">${a.toFixed(1)}<small>/5</small></span>`:''}</button>`}).join(''):'<div class="empty">찾는 면옥이 없습니다. 난 좋았어!로 추가하세요.</div>'}
 function render(){stat();draw();const m=$('#main');
- if(tab==='list'){if(!$('#q')){m.innerHTML=`<input class="search" id="q" type="search" placeholder="가게·동네 검색" autocomplete="off" autocorrect="off" spellcheck="false"><div id="res"></div><div class="note">기본 목록은 2026년 평양냉면 톱10 기사와 전국 평양냉면·진주냉면·밀면 맛집 소개 기사 기준이며, 가게 위치는 대략이라 실제와 다를 수 있습니다. 가게 정보의 '위치 고치기'로 정확한 자리를 지정할 수 있고, 길찾기는 네이버·카카오 지도 링크로 엽니다. 두 손가락으로 지도만 확대·축소됩니다.</div>`;const qi=$('#q');qi.value=q;qi.addEventListener('input',()=>{q=qi.value;listRes()})}listRes();
+ if(tab==='list'){if(!$('#q')){m.innerHTML=`<input class="search" id="q" type="search" placeholder="면옥·동네 검색" autocomplete="off" autocorrect="off" spellcheck="false"><div id="res"></div><div class="note">기본 목록은 2026년 평양냉면 톱10 기사와 전국 평양냉면·진주냉면·밀면 맛집 소개 기사 기준이며, 면옥 위치는 대략이라 실제와 다를 수 있습니다. 면옥 정보의 '위치 고치기'로 정확한 자리를 지정할 수 있고, 길찾기는 네이버·카카오 지도 링크로 엽니다. 두 손가락으로 지도만 확대·축소됩니다.</div>`;const qi=$('#q');qi.value=q;qi.addEventListener('input',()=>{q=qi.value;listRes()})}listRes();
  }else if(tab==='rank'){rankView(m)}else{const V=[...visits].sort((a,b)=>(b.date||'').localeCompare(a.date||''));
-  m.innerHTML=`<div class="bar" style="justify-content:flex-start;flex-wrap:wrap;margin:6px 0 4px"><button class="btn" id="bkOut">백업 저장</button><label class="btn" for="bkIn" style="cursor:pointer">백업 불러오기</label><input type="file" id="bkIn" accept="application/json,.json" hidden></div><div class="note" style="margin-top:0">기록과 사진은 이 기기 안에만 저장됩니다. 기기를 바꾸거나 사파리 데이터를 지우기 전에 백업 저장을 해 두세요.</div>`+(V.length?V.map(vcard).join(''):`<div class="empty">아직 기록이 없습니다. 지도에서 가게를 탭하고 '기록 추가'를 눌러 첫 그릇을 남기세요.</div>`);
+  m.innerHTML=`<div class="bar" style="justify-content:flex-start;flex-wrap:wrap;margin:6px 0 4px"><button class="btn" id="bkOut">백업 저장</button><label class="btn" for="bkIn" style="cursor:pointer">백업 불러오기</label><input type="file" id="bkIn" accept="application/json,.json" hidden></div><div class="note" style="margin-top:0">기록과 사진은 이 기기 안에만 저장됩니다. 기기를 바꾸거나 사파리 데이터를 지우기 전에 백업 저장을 해 두세요.</div>`+(V.length?V.map(vcard).join(''):`<div class="empty">아직 기록이 없습니다. 지도에서 면옥을 탭하고 '기록 추가'를 눌러 첫 그릇을 남기세요.</div>`);
   $('#bkOut').onclick=exportAll;$('#bkIn').onchange=e=>{const f=e.target.files[0];if(f)importAll(f);e.target.value=''}}
  }
-const name=id=>allPlaces().find(p=>p.id===id)?.n||'삭제된 가게';
+const name=id=>allPlaces().find(p=>p.id===id)?.n||'삭제된 면옥';
 const STP='M12 2.6l2.9 6 6.6.8-4.9 4.6 1.3 6.5L12 17.3l-5.9 3.2 1.3-6.5L2.5 9.4l6.6-.8z',st=n=>{const f=`<svg viewBox="0 0 24 24" width="1em" height="1em" style="vertical-align:-.12em"><path d="${STP}" fill="currentColor"/></svg>`,e=`<svg viewBox="0 0 24 24" width="1em" height="1em" style="vertical-align:-.12em"><path d="${STP}" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round"/></svg>`;return f.repeat(n||0)+e.repeat(5-(n||0))};
 function vcard(v){return`<div class="vcard"><div><h3>${esc(name(v.pid))}</h3><div class="meta">${esc(v.date||'')}${v.menu?' · '+esc(v.menu):''}${v.price?' · '+Number(v.price).toLocaleString()+'원':''}</div></div>
  <div style="text-align:right"><div class="score" style="color:var(--brass)">${v.score?st(v.score):''}</div><button class="btn" style="min-height:36px;padding:0 12px;font-size:13px" data-ev="${esc(v.id)}">수정</button></div>
@@ -568,7 +568,7 @@ sheet.addEventListener('click',e=>{if(e.target===sheet)closeSheet()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeSheet();stopPick()}});
 function openPlace(id){sel=id;draw();const p=allPlaces().find(x=>x.id===id);if(!p)return;const a=avg(id),V=pv(id),qn=encodeURIComponent(p.n+' '+p.a.split(' ').slice(0,2).join(' '));
  const box=$('#info');box.hidden=false;document.body.classList.add('sel');box.innerHTML=(`<div class="bar"><h2>${esc(p.n)}</h2><button class="btn" data-x>닫기</button></div><div class="sub">${KN(p.k)+' · '}${esc(p.a)}${a?` · 내 평균 ${a.toFixed(1)} (${V.length}회)`:' · 아직 안 가봄'}${(!p.ok&&!p.mine&&!POS[p.id]&&!p.geo)?' · <span style="color:#d9a441">위치 미확인</span>':''}</div>
- <div class="links"><a href="https://map.naver.com/p/search/${qn}" target="_blank" rel="noopener">네이버 지도</a><a href="https://map.kakao.com/?q=${qn}" target="_blank" rel="noopener">카카오맵</a>${p.mine?`<button class="btn" data-ep>가게 수정</button>`:`<button class="btn" data-mv>위치 고치기</button>`}</div>
+ <div class="links"><a href="https://map.naver.com/p/search/${qn}" target="_blank" rel="noopener">네이버 지도</a><a href="https://map.kakao.com/?q=${qn}" target="_blank" rel="noopener">카카오맵</a>${p.mine?`<button class="btn" data-ep>면옥 수정</button>`:`<button class="btn" data-mv>위치 고치기</button>`}</div>
  <button class="btn pri" style="width:100%" data-nv>+ 기록 추가</button>${V.map(vcard).join('')}`);
  box.querySelector('[data-x]').onclick=closeInfo;box.querySelector('[data-nv]').onclick=()=>visitForm({pid:id});
  const ep=box.querySelector('[data-ep]');if(ep)ep.onclick=()=>placeForm({...p});
@@ -601,17 +601,17 @@ function visitForm(v){const d={date:new Date(Date.now()+324e5).toISOString().sli
    if(await save(id,o)){closeSheet();toast('저장했습니다');if(sel===d.pid)openPlace(d.pid)}}};
  paint()}
 async function shrink(f){try{const b=await createImageBitmap(f),m=1600,s=Math.min(1,m/Math.max(b.width,b.height)),c=document.createElement('canvas');c.width=Math.round(b.width*s);c.height=Math.round(b.height*s);c.getContext('2d').drawImage(b,0,0,c.width,c.height);return await new Promise(r=>c.toBlob(x=>r(x||f),'image/jpeg',.85))}catch{return f}}
-function placeForm(p){draft=p;openSheet(`<div class="bar"><h2>${p.id?'가게 수정':'가게 추가'}</h2><button class="btn" data-x>닫기</button></div>
- <label class="f" for="pn">가게 이름</label><input class="in" id="pn" value="${esc(p.n||'')}" placeholder="예: 봉밀가">
+function placeForm(p){draft=p;openSheet(`<div class="bar"><h2>${p.id?'면옥 수정':'면옥 추가'}</h2><button class="btn" data-x>닫기</button></div>
+ <label class="f" for="pn">면옥 이름</label><input class="in" id="pn" value="${esc(p.n||'')}" placeholder="예: 봉밀가">
  <label class="f" for="pa">동네·주소</label><input class="in" id="pa" value="${esc(p.a||'')}" placeholder="서울 강남구 삼성동">
  <label class="f">지도 위치</label><button class="btn" style="width:100%" data-pick>${p.lat?`위치 지정됨 · 다시 탭하기`:'지도에서 위치 탭하기'}</button>
  <div class="bar" style="margin-top:20px">${p.id?'<button class="btn warn" data-del>삭제</button>':'<span></span>'}<button class="btn pri" data-save>저장</button></div>`);
  const grab=()=>{p.n=$('#pn').value.trim();p.a=$('#pa').value.trim()};
  panel.querySelector('[data-x]').onclick=()=>{draft=null;closeSheet()};
  panel.querySelector('[data-pick]').onclick=()=>{grab();startPick((la,ln)=>{p.lat=+la.toFixed(5);p.lng=+ln.toFixed(5);placeForm(p)})};
- const del=panel.querySelector('[data-del]');if(del)del.onclick=async()=>{if(pv(p.id).length)return toast('이 가게의 기록을 먼저 지워 주세요');await remove(p.id);draft=null;closeSheet()};
- panel.querySelector('[data-save]').onclick=async()=>{grab();if(!p.n)return toast('가게 이름을 적어 주세요');if(!p.lat)return toast('지도에서 위치를 지정해 주세요');
-  const id=p.id||'p'+Date.now().toString(36);if(await save(id,{kind:'place',n:p.n,a:p.a||'',lat:p.lat,lng:p.lng})){draft=null;closeSheet();toast('가게를 추가했습니다');openPlace(id)}}}
+ const del=panel.querySelector('[data-del]');if(del)del.onclick=async()=>{if(pv(p.id).length)return toast('이 면옥의 기록을 먼저 지워 주세요');await remove(p.id);draft=null;closeSheet()};
+ panel.querySelector('[data-save]').onclick=async()=>{grab();if(!p.n)return toast('면옥 이름을 적어 주세요');if(!p.lat)return toast('지도에서 위치를 지정해 주세요');
+  const id=p.id||'p'+Date.now().toString(36);if(await save(id,{kind:'place',n:p.n,a:p.a||'',lat:p.lat,lng:p.lng})){draft=null;closeSheet();toast('면옥을 추가했습니다');openPlace(id)}}}
 let lbS=[],lbI=0,lbX0=null;const lb=$('#lb');
 function lbShow(){$('#lbImg').src=img(lbS[lbI]);$('#lbC').textContent=`${lbI+1} / ${lbS.length}`;const m=lbS.length>1;$('#lbP').style.display=$('#lbN').style.display=$('#lbC').style.display=m?'':'none'}
 function lbOpen(set,i){lbS=set;lbI=i;lbShow();lb.classList.add('on')}
@@ -634,10 +634,10 @@ function rankView(m){
  if(rkT==='shop'){
   h+=`<div class="rkf">${REG.map(r=>`<button data-rr="${r[0]}" aria-pressed="${rkR===r[0]}">${r[0]}</button>`).join('')}</div><div class="rkf">${[['*','전체 종류'],...KIND.map(k=>[k[0],k[1]])].map(k=>`<button data-rk="${k[0]}" aria-pressed="${rkK===k[0]}">${k[1]}</button>`).join('')}</div>`;
   const L=allPlaces().filter(p=>(rkR==='전국'||regOf(p.a)===rkR)&&(rkK==='*'||(p.k||'')===rkK)).map(p=>({p,c:p.liked?1:20+hsh(p.id)%460,f:p.liked?NICK():'대동면지도'})).sort((a,b)=>b.c-a.c||a.p.n.localeCompare(b.p.n,'ko')).slice(0,50);
-  h+=L.length?L.map((o,i)=>`<button class="rkr" data-id="${esc(o.p.id)}"><span class="n">${i+1}</span><span class="nm"><b><span class="kd" style="background:${KC(o.p.k)}"></span>${esc(o.p.n)}</b><small>발견 ${esc(o.f)}</small></span><span class="c"><img src="${BOWL}" alt="">${o.c.toLocaleString()}<small>그릇</small></span></button>`).join(''):'<div class="empty">이 조건의 가게가 아직 없어요</div>';
+  h+=L.length?L.map((o,i)=>`<button class="rkr" data-id="${esc(o.p.id)}"><span class="n">${i+1}</span><span class="nm"><b><span class="kd" style="background:${KC(o.p.k)}"></span>${esc(o.p.n)}</b><small>발견 ${esc(o.f)}</small></span><span class="c"><img src="${BOWL}" alt="">${o.c.toLocaleString()}<small>그릇</small></span></button>`).join(''):'<div class="empty">이 조건의 면옥이 아직 없어요</div>';
  }else{
   const U=[['냉면소년',38,1204],['진주사람',27,880],['부산밀면',21,640],['메밀향',15,402],['평냉일기',12,333],['을지로냉면',9,251],['육수한모금',8,190],['면스플레인',6,141],['동치미국물',5,120],['수육한점',4,96]];
-  h+=`<div class="note" style="margin:0 0 4px">그릇을 받은 등록 가게 수 기준</div>`+U.map((u,i)=>`<div class="rkr${i<3?' t'+(i+1):''}">${i<3?`<img class="aj" src="rk${i+1}.png?v=2" alt="${i+1}위">`:`<span class="n">${i+1}</span>`}<span class="nm"><b>${esc(u[0])}</b>${i<3?`<small>${['금','은','동'][i]}그릇 · 받은 그릇 ${u[2].toLocaleString()}</small>`:''}</span><span class="c">${u[1]}<small>곳</small></span></div>`).join('');
+  h+=`<div class="note" style="margin:0 0 4px">그릇을 받은 등록 면옥 수 기준</div>`+U.map((u,i)=>`<div class="rkr${i<3?' t'+(i+1):''}">${i<3?`<img class="aj" src="rk${i+1}.png?v=2" alt="${i+1}위">`:`<span class="n">${i+1}</span>`}<span class="nm"><b>${esc(u[0])}</b>${i<3?`<small>${['금','은','동'][i]}그릇 · 받은 그릇 ${u[2].toLocaleString()}</small>`:''}</span><span class="c">${u[1]}<small>곳</small></span></div>`).join('');
   const myR=U.filter(u=>u[1]>myN).length+1;
   h+=`<div class="rkr rkme"><span class="n" style="font:700 14px 'Noto Sans KR'">나</span><span class="nm"><b>${esc(NICK())} · ${myR}위</b><small>받은 그릇 0</small></span><span class="c">${myN}<small>곳</small></span></div>`;
  }
@@ -651,31 +651,36 @@ function rankView(m){
 const BAD=/씨발|시발|ㅅㅂ|ㅆㅂ|병신|ㅂㅅ|좆|존나|졸라|개새|새끼|지랄|염병|닥쳐|꺼져|fuck|shit|bitch/i;
 const nrm=s=>(s||'').replace(/\s+/g,'').replace(/본점$/,'').toLowerCase();
 function dist(a,b,c,d){const R=6371e3,r=Math.PI/180,x=(d-b)*r*Math.cos((a+c)/2*r),y=(c-a)*r;return Math.hypot(x,y)*R}
-function likeForm(){const L={n:'',k:'',lat:null,lng:null,a:'',st:'wait'};
+function geoAddr(q){return new Promise(res=>{try{naver.maps.Service.geocode({query:q},(st,r)=>{try{const a=r.v2.addresses[0];if(!a)return res(null);res({lat:+a.y,lng:+a.x,a:(a.roadAddress||a.jibunAddress||q).replace(/^(서울특별시|부산광역시|인천광역시|대구광역시|광주광역시|대전광역시|울산광역시)/,m=>m.slice(0,2))})}catch(e){res(null)}})}catch(e){res(null)}})}
+function likeForm(){const L={n:'',ad:'',k:'',lat:null,lng:null,a:'',st:'wait'};
  const paint=()=>{openSheet(`<div class="lkh"><img src="like.png?v=1" alt=""><div><h2>난 좋았어!</h2><div class="sub">지금 있는 냉면집을 지도에 올려 주세요</div></div></div>
  <div class="lkloc ${L.st==='ok'?'ok':L.st==='no'?'no':''}">● ${L.st==='ok'?'현재 위치 확인됨'+(L.a?' · '+esc(L.a):''):L.st==='no'?'위치를 확인할 수 없어요':'현재 위치 확인 중'}</div>
- <label class="f" for="lkn">가게 이름</label><input class="in" id="lkn" value="${esc(L.n)}" placeholder="예: 을지면옥" maxlength="30">
+ <label class="f" for="lkn">면옥 이름</label><input class="in" id="lkn" value="${esc(L.n)}" placeholder="예: 을지면옥" maxlength="30">
+ <label class="f" for="lka">면옥 주소</label><input class="in" id="lka" value="${esc(L.ad)}" placeholder="예: 서울 중구 을지로 118" maxlength="60"><div class="lkhint">주소 위치와 지금 위치가 50m 안이어야 올릴 수 있어요</div>
  <label class="f">종류</label><div class="chips">${KIND.map(k=>`<button data-kd="${k[0]}" aria-pressed="${L.k===k[0]&&L.kset?'true':'false'}">${k[1]}</button>`).join('')}</div>
  <div class="lkbt"><button class="btn" data-x>닫기</button><button class="btn pri" data-go>지도에 올려 알리기</button></div>
- <button class="lkalt" data-alt>지금 가게에 없나요? 나만 보는 기록으로 추가하기</button>`);
+ <button class="lkalt" data-alt>지금 면옥에 없나요? 나만 보는 기록으로 추가하기</button>`);
   panel.classList.add('likep');
-  const grab=()=>{L.n=$('#lkn').value.trim()};
+  const grab=()=>{L.n=$('#lkn').value.trim();L.ad=$('#lka').value.trim()};
   panel.querySelectorAll('[data-kd]').forEach(b=>b.onclick=()=>{grab();L.k=b.dataset.kd;L.kset=1;paint()});
   panel.querySelector('[data-alt]').onclick=()=>placeForm({});panel.querySelector('[data-x]').onclick=closeSheet;
   panel.querySelector('[data-go]').onclick=async()=>{grab();
-   if(L.st!=='ok')return toast('가게 안에서 위치를 확인해야 올릴 수 있어요');
-   if(!L.n)return toast('가게 이름을 적어 주세요');if(BAD.test(L.n))return toast('가게 이름을 다시 확인해 주세요');
+   if(L.st!=='ok')return toast('면옥 안에서 위치를 확인해야 올릴 수 있어요');
+   if(!L.n)return toast('면옥 이름을 적어 주세요');if(BAD.test(L.n))return toast('면옥 이름을 다시 확인해 주세요');
+   if(!L.ad)return toast('면옥 주소를 적어 주세요');
    if(!L.kset)return toast('종류를 골라 주세요');
-   const dup=allPlaces().find(p=>nrm(p.n)===nrm(L.n)&&dist(p.lat,p.lng,L.lat,L.lng)<300);
+   const g=await geoAddr(L.ad);if(!g)return toast('주소를 찾을 수 없어요. 도로명 주소로 적어 주세요');
+   const d=dist(g.lat,g.lng,L.lat,L.lng);if(d>50)return toast(`주소 위치와 지금 위치가 ${d<1000?Math.round(d)+'m':(d/1000).toFixed(1)+'km'} 떨어져 있어요`);
+   const dup=allPlaces().find(p=>nrm(p.n)===nrm(L.n)&&dist(p.lat,p.lng,g.lat,g.lng)<300);
    if(dup){closeSheet();toast('이미 지도에 있는 집이에요');openPlace(dup.id);return}
    const id='p'+Date.now().toString(36);
-   if(await save(id,{kind:'place',n:L.n,a:L.a||'',lat:+L.lat.toFixed(5),lng:+L.lng.toFixed(5),k:L.k||undefined,liked:1,date:new Date().toISOString().slice(0,10)})){closeSheet();toast('지도에 올렸어요');VW.lat=L.lat;VW.lng=L.lng;zoom='';openPlace(id)}};
+   if(await save(id,{kind:'place',n:L.n,a:g.a||L.ad,lat:+g.lat.toFixed(6),lng:+g.lng.toFixed(6),ok:1,k:L.k||undefined,liked:1,date:new Date().toISOString().slice(0,10)})){closeSheet();toast('지도에 올렸어요');VW.lat=g.lat;VW.lng=g.lng;zoom='';openPlace(id)}};
  };
  paint();
  if(!navigator.geolocation){L.st='no';paint();return}
- navigator.geolocation.getCurrentPosition(pos=>{L.lat=pos.coords.latitude;L.lng=pos.coords.longitude;L.st='ok';if(!$('#lkn'))return;L.n=$('#lkn').value.trim();paint();
-   try{naver.maps.Service.reverseGeocode({coords:new naver.maps.LatLng(L.lat,L.lng),orders:'roadaddr,addr'},(st,r)=>{try{const ad=r.v2.address;L.a=(ad.roadAddress||ad.jibunAddress||'').replace(/^(서울특별시|부산광역시|인천광역시|대구광역시|광주광역시|대전광역시|울산광역시)/,m=>m.slice(0,2)).trim();if($('#lkn')){L.n=$('#lkn').value.trim();paint()}}catch(e){}})}catch(e){}},
-  ()=>{L.st='no';if($('#lkn')){L.n=$('#lkn').value.trim();paint()}},{enableHighAccuracy:true,timeout:12000,maximumAge:60000});
+ navigator.geolocation.getCurrentPosition(pos=>{L.lat=pos.coords.latitude;L.lng=pos.coords.longitude;L.st='ok';if(!$('#lkn'))return;L.n=$('#lkn').value.trim();L.ad=$('#lka').value.trim();paint();
+   try{naver.maps.Service.reverseGeocode({coords:new naver.maps.LatLng(L.lat,L.lng),orders:'roadaddr,addr'},(st,r)=>{try{const ad=r.v2.address;L.a=(ad.roadAddress||ad.jibunAddress||'').replace(/^(서울특별시|부산광역시|인천광역시|대구광역시|광주광역시|대전광역시|울산광역시)/,m=>m.slice(0,2)).trim();if($('#lkn')){L.n=$('#lkn').value.trim();L.ad=$('#lka').value.trim()||L.a;paint()}}catch(e){}})}catch(e){}},
+  ()=>{L.st='no';if($('#lkn')){L.n=$('#lkn').value.trim();L.ad=$('#lka').value.trim();paint()}},{enableHighAccuracy:true,timeout:12000,maximumAge:60000});
 }
 $('#addPlace').onclick=likeForm;
 function apply(docs){visits=docs.filter(d=>d.kind==='visit');mine=docs.filter(d=>d.kind==='place').map(d=>({...d,mine:1}));POS={};for(const d of docs)if(d.kind==='pos')POS[d.pid]=d;render();if(sel&&!sheet.classList.contains('on'))openPlace(sel)}
