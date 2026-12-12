@@ -122,6 +122,14 @@ textarea.in{min-height:90px;resize:vertical}
 .rkr .c{font:800 17px "Nanum Myeongjo",serif;white-space:nowrap}.rkr .c small{font:400 11px "Noto Sans KR";color:var(--soft);margin-left:2px}.rkr .c img{width:18px;height:17px;image-rendering:pixelated;vertical-align:-2px;margin-right:4px}
 .rkr .kd{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;vertical-align:1px}
 .rkr.t1{background:light-dark(#fbf1cf,#3a3018)}.rkr.t2{background:light-dark(#eef1f5,#2a2e34)}.rkr.t3{background:light-dark(#f7e3d2,#3a2a1e)}.rkr.t1,.rkr.t2,.rkr.t3{border-radius:12px;border-bottom:0;margin-bottom:4px;padding-left:10px;padding-right:10px}.rkr.rkme{background:var(--buck);border-radius:12px;border:none;margin-top:6px;padding:11px 10px}
+
+.lkbt{display:flex;gap:8px;margin-top:22px}.lkbt .btn{min-height:52px;font-size:17px}.lkbt .btn:first-child{flex:0 0 30%}.lkbt .btn.pri{flex:1}
+body{font-size:17px}.stat{font-size:15px;font-weight:600}.zoom button{font-size:15px;font-weight:700}.legend{font-size:13px;font-weight:600}.hint{font-size:15px;font-weight:600}
+.tabs button{font-size:16px;font-weight:700;padding:0 12px;min-height:42px}.search{font-size:17px}.empty{font-size:16px}.bars{font-size:14px;font-weight:600}.note{font-size:13px}
+.links a,.btn{font-size:16px;font-weight:600}label.f{font-size:15px;font-weight:600}.in{font-size:17px}.toast{font-size:15px;font-weight:600}
+.row .t div:first-child{font-size:17px}.row .t div+div{font-size:14px;font-weight:500}.vcard .meta{font-size:14px;font-weight:500}.sub{font-size:15px;font-weight:500}
+.chips button{font-size:15px;font-weight:600}.lkloc{font-size:15px}.lkalt{font-size:14px}
+.rkt button{font-size:16px;font-weight:700}.rkf button{font-size:14px;font-weight:600}.rkr .nm b{font-size:17px}.rkr .nm small{font-size:13px;font-weight:500}.rkr .c{font-size:19px}.rkr .c small{font-size:12px}
 </style></head><body>
 <div id="gate" hidden></div><div id="intro" aria-hidden="true"><video id="introV" src="intro.mp4?v=8" muted playsinline webkit-playsinline preload="auto"></video><div class="spr" hidden></div><div class="tap">화면을 탭하면 입장</div></div>
 <div id="splash" role="dialog" aria-label="대동면지도 시작 화면"><div class="sptop" aria-hidden="true"></div><div class="sp"><img src="splash_t.jpg?v=3" alt="대동면지도 - 냉면 마니아들을 위한 맛집 탐방 여정"><button id="spStart">시작</button></div><div class="spcr">astroboy_zeOn presents<br>v<span style="margin-left:.13em">1.01</span></div></div>
@@ -130,7 +138,7 @@ textarea.in{min-height:90px;resize:vertical}
 <div class="zoom" role="group" aria-label="지도 범위"><button data-z="k">전국</button><button data-z="s">서울</button><button data-z="a">수도권</button><button data-z="b">부산</button></div><div class="zoom zr" role="group" aria-label="확대 축소"><button data-f="in" aria-label="확대">＋</button><button data-f="out" aria-label="축소">－</button><button data-dk aria-label="지도 다크모드" id="dkB">☾</button></div>
 <div class="legend"><span><i style="border-color:var(--brass)"></i>평양</span><span><i style="border-color:var(--pink)"></i>진주</span><span><i style="border-color:var(--mil)"></i>밀면</span><span><i style="border-color:var(--mak)"></i>막국수</span><span><img id="lgBowl" alt="" style="width:16px;height:15px;image-rendering:pixelated;vertical-align:-3px;margin-right:3px">방문</span></div><div class="hint" id="hint"><span>지도에서 위치를 탭하세요</span><button id="hintX">취소</button></div></div>
 <section class="info" id="info" hidden></section>
-<div class="tabs" role="tablist"><button role="tab" data-t="list" aria-selected="true">가게</button><button role="tab" data-t="log" aria-selected="false">내 기록</button><button role="tab" data-t="rank" aria-selected="false">순위</button><button class="add" id="addPlace">난 좋았어!</button></div>
+<div class="tabs" role="tablist"><button role="tab" data-t="list" aria-selected="true">가게</button><button role="tab" data-t="log" aria-selected="false">내 면생활</button><button role="tab" data-t="rank" aria-selected="false">순위</button><button class="add" id="addPlace">난 좋았어!</button></div>
 <main id="main"></main>
 <div class="sheet" id="sheet"><div class="panel" id="panel" role="dialog" aria-modal="true"></div></div>
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="사진 크게 보기"><img id="lbImg" alt=""><button class="lbx" id="lbX" aria-label="닫기">×</button><button class="lbn lbp" id="lbP" aria-label="이전 사진">‹</button><button class="lbn lbq" id="lbN" aria-label="다음 사진">›</button><div class="lbc" id="lbC"></div></div>
@@ -622,7 +630,7 @@ const NICK=()=>{try{return localStorage.getItem('dm_nick')||'나'}catch(e){retur
 let rkT='shop',rkR='전국',rkK='*';
 function rankView(m){
  const myN=mine.filter(p=>p.liked).length;
- let h=`<div class="rkt"><button data-rt="shop" aria-pressed="${rkT==='shop'}">가게</button><button data-rt="user" aria-pressed="${rkT==='user'}">면고수</button></div>`;
+ let h=`<div class="rkt"><button data-rt="shop" aria-pressed="${rkT==='shop'}">가게</button><button data-rt="user" aria-pressed="${rkT==='user'}">면神</button></div>`;
  if(rkT==='shop'){
   h+=`<div class="rkf">${REG.map(r=>`<button data-rr="${r[0]}" aria-pressed="${rkR===r[0]}">${r[0]}</button>`).join('')}</div><div class="rkf">${[['*','전체 종류'],...KIND.map(k=>[k[0],k[1]])].map(k=>`<button data-rk="${k[0]}" aria-pressed="${rkK===k[0]}">${k[1]}</button>`).join('')}</div>`;
   const L=allPlaces().filter(p=>(rkR==='전국'||regOf(p.a)===rkR)&&(rkK==='*'||(p.k||'')===rkK)).map(p=>({p,c:p.liked?1:20+hsh(p.id)%460,f:p.liked?NICK():'대동면지도'})).sort((a,b)=>b.c-a.c||a.p.n.localeCompare(b.p.n,'ko')).slice(0,50);
@@ -648,12 +656,12 @@ function likeForm(){const L={n:'',k:'',lat:null,lng:null,a:'',st:'wait'};
  <div class="lkloc ${L.st==='ok'?'ok':L.st==='no'?'no':''}">● ${L.st==='ok'?'현재 위치 확인됨'+(L.a?' · '+esc(L.a):''):L.st==='no'?'위치를 확인할 수 없어요':'현재 위치 확인 중'}</div>
  <label class="f" for="lkn">가게 이름</label><input class="in" id="lkn" value="${esc(L.n)}" placeholder="예: 을지면옥" maxlength="30">
  <label class="f">종류</label><div class="chips">${KIND.map(k=>`<button data-kd="${k[0]}" aria-pressed="${L.k===k[0]&&L.kset?'true':'false'}">${k[1]}</button>`).join('')}</div>
- <button class="btn pri lkgo" data-go>지도에 올리기</button>
- <button class="lkalt" data-alt>멀리 있는 가게는 지도에서 직접 추가 (내 기록용)</button>`);
+ <div class="lkbt"><button class="btn" data-x>닫기</button><button class="btn pri" data-go>지도에 올려 알리기</button></div>
+ <button class="lkalt" data-alt>멀리 있는 가게는 지도에서 직접 추가 (내 면생활용)</button>`);
   panel.classList.add('likep');
   const grab=()=>{L.n=$('#lkn').value.trim()};
   panel.querySelectorAll('[data-kd]').forEach(b=>b.onclick=()=>{grab();L.k=b.dataset.kd;L.kset=1;paint()});
-  panel.querySelector('[data-alt]').onclick=()=>placeForm({});
+  panel.querySelector('[data-alt]').onclick=()=>placeForm({});panel.querySelector('[data-x]').onclick=closeSheet;
   panel.querySelector('[data-go]').onclick=async()=>{grab();
    if(L.st!=='ok')return toast('가게 안에서 위치를 확인해야 올릴 수 있어요');
    if(!L.n)return toast('가게 이름을 적어 주세요');if(BAD.test(L.n))return toast('가게 이름을 다시 확인해 주세요');
