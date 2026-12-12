@@ -629,7 +629,7 @@ function rankView(m){
   h+=L.length?L.map((o,i)=>`<button class="rkr" data-id="${esc(o.p.id)}"><span class="n">${i+1}</span><span class="nm"><b><span class="kd" style="background:${KC(o.p.k)}"></span>${esc(o.p.n)}</b><small>발견 ${esc(o.f)}</small></span><span class="c"><img src="${BOWL}" alt="">${o.c.toLocaleString()}<small>그릇</small></span></button>`).join(''):'<div class="empty">이 조건의 가게가 아직 없어요</div>';
  }else{
   const U=[['냉면소년',38,1204],['진주사람',27,880],['부산밀면',21,640],['메밀향',15,402],['평냉일기',12,333],['을지로냉면',9,251],['육수한모금',8,190],['면스플레인',6,141],['동치미국물',5,120],['수육한점',4,96]];
-  h+=`<div class="note" style="margin:0 0 4px">그릇을 받은 등록 가게 수 기준</div>`+U.map((u,i)=>`<div class="rkr">${i<3?`<img class="aj" src="rk${i+1}.png" alt="${i+1}위">`:`<span class="n">${i+1}</span>`}<span class="nm"><b>${esc(u[0])}</b>${i<3?`<small>${['금','은','동'][i]}그릇 · 받은 그릇 ${u[2].toLocaleString()}</small>`:''}</span><span class="c">${u[1]}<small>곳</small></span></div>`).join('');
+  h+=`<div class="note" style="margin:0 0 4px">그릇을 받은 등록 가게 수 기준</div>`+U.map((u,i)=>`<div class="rkr">${i<3?`<img class="aj" src="rk${i+1}.png?v=2" alt="${i+1}위">`:`<span class="n">${i+1}</span>`}<span class="nm"><b>${esc(u[0])}</b>${i<3?`<small>${['금','은','동'][i]}그릇 · 받은 그릇 ${u[2].toLocaleString()}</small>`:''}</span><span class="c">${u[1]}<small>곳</small></span></div>`).join('');
   const myR=U.filter(u=>u[1]>myN).length+1;
   h+=`<div class="rkr rkme"><span class="n" style="font:700 14px 'Noto Sans KR'">나</span><span class="nm"><b>${esc(NICK())} · ${myR}위</b><small>받은 그릇 0</small></span><span class="c">${myN}<small>곳</small></span></div>`;
  }
