@@ -874,7 +874,7 @@ if('serviceWorker' in navigator){let swReg=null,hadCtl=!!navigator.serviceWorker
 
 {const t=document.getElementById('toTop');const f=()=>{t.hidden=scrollY<600};addEventListener('scroll',f,{passive:true});t.onclick=()=>scrollTo({top:0,behavior:'smooth'});f()}
 
-{let ac=null;const tap=()=>{try{if(localStorage.getItem('dm_mute')==='1')return;ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();const t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.setValueAtTime(900,t);o.frequency.exponentialRampToValueAtTime(430,t+.07);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.16,t+.006);g.gain.exponentialRampToValueAtTime(.0001,t+.09);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.1)}catch(e){}};
+{let ac=null;const tap=()=>{try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();const t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.setValueAtTime(900,t);o.frequency.exponentialRampToValueAtTime(430,t+.07);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.16,t+.006);g.gain.exponentialRampToValueAtTime(.0001,t+.09);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.1)}catch(e){}};
 const SEL='button,label.btn,label.bk,.btn';let pb=null,px=0,py=0,pt=0;
 const clr=()=>{if(pb){const b=pb;setTimeout(()=>b.classList.remove('prs'),110)}clearTimeout(pt);pb=null};
 document.addEventListener('pointerdown',e=>{const b=e.target.closest&&e.target.closest(SEL);if(!b||b.disabled)return;pb=b;px=e.clientX;py=e.clientY;clearTimeout(pt);pt=setTimeout(()=>{if(pb===b)b.classList.add('prs')},70)},true);
