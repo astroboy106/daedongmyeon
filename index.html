@@ -84,7 +84,7 @@ main{padding:6px max(4vw,16px) 60px;max-width:900px}
 .sheet.on{display:flex}
 .panel{background:var(--bg);width:min(640px,100%);max-height:92vh;overflow:auto;border-radius:20px 20px 0 0;padding:20px 18px 28px}
 .panel h2{font-size:28px}.sub{color:var(--soft);font-size:14px;margin:4px 0 12px}
-.links{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.links{display:flex;gap:8px;flex-wrap:nowrap;margin-bottom:8px}.links>a,.links>.btn{flex:1 1 0;min-width:0;padding:0 4px!important;white-space:nowrap;font-size:17px!important}
 .links a,.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--line);text-decoration:none;color:inherit;font-size:15px}
 .btn.pri{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:700}
 .btn.warn{color:var(--pink);border-color:var(--pink)}
@@ -629,7 +629,7 @@ const name=id=>allPlaces().find(p=>p.id===id)?.n||'삭제된 면옥';
 const STP='M12 2.6l2.9 6 6.6.8-4.9 4.6 1.3 6.5L12 17.3l-5.9 3.2 1.3-6.5L2.5 9.4l6.6-.8z',st=n=>{const f=`<svg viewBox="0 0 24 24" width="1em" height="1em" style="vertical-align:-.12em"><path d="${STP}" fill="currentColor"/></svg>`,e=`<svg viewBox="0 0 24 24" width="1em" height="1em" style="vertical-align:-.12em"><path d="${STP}" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round"/></svg>`;return f.repeat(n||0)+e.repeat(5-(n||0))};
 function vcard(v){return`<div class="vcard"><div><h3>${esc(name(v.pid))}</h3><div class="meta">${esc(v.date||'')}${v.menu?' · '+esc(v.menu):''}${v.price?' · '+Number(v.price).toLocaleString()+'원':''}</div></div>
  <div style="text-align:right"><div class="score" style="color:var(--brass)">${v.score?st(v.score):''}</div><button class="btn" style="min-height:36px;padding:0 12px;font-size:13px" data-ev="${esc(v.id)}">수정</button></div>
- ${(v.broth||v.noodle||v.meat)?`<div class="bars">${v.broth?`<span>육수 ${v.broth}</span>`:''}${v.noodle?`<span>면 ${v.noodle}</span>`:''}${v.meat?`<span>수육·편육 ${v.meat}</span>`:''}${v.again?`<span style="color:var(--pink)">또 갈 집</span>`:''}</div>`:''}
+ ${(v.broth||v.noodle||v.meat)?`<div class="bars">${v.broth?`<span>육수 ${v.broth}</span>`:''}${v.noodle?`<span>면 ${v.noodle}</span>`:''}${v.meat?`<span>수육·편육·만두 ${v.meat}</span>`:''}${v.again?`<span style="color:var(--pink)">또 갈 집</span>`:''}</div>`:''}
  ${v.memo?`<p>${esc(v.memo)}</p>`:''}${v.photos?.length?`<div class="ph">${v.photos.map((p,i)=>`<img src="${img(p)}" alt="" loading="lazy" data-set="${esc(v.photos.join(','))}" data-i="${i}">`).join('')}</div>`:''}</div>`}
 $('#main').addEventListener('click',e=>{const r=e.target.closest('.row');if(r){const p=allPlaces().find(x=>x.id===r.dataset.id);if(p){const s15=256*2**15/360/K;VW.lat=p.lat;VW.lng=p.lng;if(!(VW.s>=s15))VW.s=s15;zoom=''}openPlace(r.dataset.id);try{fig.scrollIntoView({behavior:'smooth',block:'start'})}catch(_){}return}const ev=e.target.closest('[data-ev]');if(ev)visitForm(visits.find(v=>v.id===ev.dataset.ev))});
 document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;tab=b.dataset.t;document.querySelectorAll('[data-t]').forEach(x=>x.setAttribute('aria-selected',x===b));render()});
@@ -656,7 +656,7 @@ function visitForm(v){const d={date:new Date(Date.now()+324e5).toISOString().sli
  <label class="f">총점</label><div class="stars">${[1,2,3,4,5].map(n=>`<button type="button" class="${n<=d.score?'on':''}" data-s="${n}" aria-label="${n}점">★</button>`).join('')}</div>
  <div class="two"><div><label class="f" for="fd">날짜</label><input class="in" type="date" id="fd" value="${esc(d.date)}"></div><div><label class="f" for="fp">가격(원)</label><input class="in" id="fp" inputmode="numeric" value="${esc(d.price||'')}" placeholder="16000"></div></div>
  <label class="f" for="fm">먹은 메뉴</label><input class="in" id="fm" value="${esc(d.menu||'')}" placeholder="물냉면, 제육 반접시">
- <label class="f">육수</label>${seg('broth',d.broth)}<label class="f">면</label>${seg('noodle',d.noodle)}<label class="f">수육·편육·고명</label>${seg('meat',d.meat)}
+ <label class="f">육수</label>${seg('broth',d.broth)}<label class="f">면</label>${seg('noodle',d.noodle)}<label class="f">수육, 편육, 만두 외</label>${seg('meat',d.meat)}
  <label class="f"><input type="checkbox" id="fa" ${d.again?'checked':''}> 또 갈 집</label>
  <label class="f" for="fmemo">메모</label><textarea class="in" id="fmemo" placeholder="육수 온도, 메밀 함량, 웨이팅, 동행">${esc(d.memo||'')}</textarea>
  <label class="f">사진</label><input type="file" id="ff" accept="image/*" multiple ${assets?'':'disabled'}>${assets?'':'<div class="note">사진 저장은 claude.ai에서 소유자로 열 때 가능합니다.</div>'}
@@ -750,7 +750,7 @@ function calView(m){
    tot+=n;mc.push(n);h+=`<button class="calmo" data-mo="${mo}"><b>${mo+1}월</b><div>${g}</div><small>${n}그릇</small></button>`}
   h+='</div>';
   const tk2=Object.entries(kc).sort((a,b)=>b[1]-a[1])[0],best=mc.indexOf(Math.max(...mc));
-  h+=`<div class="calrep"><b>${calY} 면생활</b><div>${tot}그릇 · ${pl.size}곳${tk2?` · ${KIND.find(x=>x[0]===tk2[0])[1]} ${Math.round(tk2[1]/tot*100)}%`:''}${tot?` · 가장 많이 간 달 ${best+1}월`:''}</div></div>`;
+  h+=`<div class="calrep"><b>${calY} 내면생활</b><div>${tot}그릇 · ${pl.size}곳${tk2?` · ${KIND.find(x=>x[0]===tk2[0])[1]} ${Math.round(tk2[1]/tot*100)}%`:''}${tot?` · 가장 많이 간 달 ${best+1}월`:''}</div></div>`;
  }
  m.innerHTML=h;lgBind(m);
  m.querySelectorAll('[data-cm]').forEach(b=>b.onclick=()=>{calMode=b.dataset.cm;render()});
