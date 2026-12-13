@@ -18,7 +18,7 @@
    PICTURE: 수도권 약도(한강) 위 놋쇠 핀, 탭하면 그 집 기록
    COLOUR: 흰 바탕, 메밀 회갈색 면, 놋 #a7802f, 무절임 분홍 포인트
    TYPE: 나눔명조(간판) + Noto Sans KR. LAYOUT: 상단 지도, 아래 목록/기록 탭 */
-:root{color-scheme:light dark;--bg:light-dark(#f2f2f2,#151513);--ink:light-dark(#1f1d1a,#ece8e0);--soft:light-dark(#6d665b,#a9a296);--line:light-dark(#dedad3,#2e2c28);--buck:light-dark(#e5e2dc,#211f1c);--land:light-dark(#f4f1eb,#2b2824);--brass:light-dark(#a7802f,#d2a74c);--pink:light-dark(#c9506b,#e07890);--mil:light-dark(#3f8f5a,#6cc28a);--mak:light-dark(#7d5ba6,#b59ad8);--water:light-dark(#b9d6df,#243940);--card:light-dark(#fff,#1c1b19);--park:light-dark(#dfe8d3,#1f2a1d);--parkink:light-dark(#5b7a4a,#8fb07c);--road:light-dark(#fff,#3a3833);--case:light-dark(#d6d0c4,#151513);--hwy:light-dark(#dbcca5,#5b533c);--waterink:light-dark(#5d8590,#8db3bd)}
+:root{color-scheme:light;--bg:light-dark(#f2f2f2,#151513);--ink:light-dark(#1f1d1a,#ece8e0);--soft:light-dark(#6d665b,#a9a296);--line:light-dark(#dedad3,#2e2c28);--buck:light-dark(#e5e2dc,#211f1c);--land:light-dark(#f4f1eb,#2b2824);--brass:light-dark(#a7802f,#d2a74c);--pink:light-dark(#c9506b,#e07890);--mil:light-dark(#3f8f5a,#6cc28a);--mak:light-dark(#7d5ba6,#b59ad8);--water:light-dark(#b9d6df,#243940);--card:light-dark(#fff,#1c1b19);--park:light-dark(#dfe8d3,#1f2a1d);--parkink:light-dark(#5b7a4a,#8fb07c);--road:light-dark(#fff,#3a3833);--case:light-dark(#d6d0c4,#151513);--hwy:light-dark(#dbcca5,#5b533c);--waterink:light-dark(#5d8590,#8db3bd)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Pretendard Variable",Pretendard,-apple-system,system-ui,sans-serif;overflow-x:clip}
@@ -858,7 +858,7 @@ function saveSt(){try{sessionStorage.setItem('dmf_st',JSON.stringify({lat:VW.lat
 document.addEventListener('visibilitychange',()=>{if(document.hidden)saveSt()});addEventListener('pagehide',saveSt);
 resetHome();nmLoad();
 (()=>{const b=$('#dkB');const set=on=>{fig.classList.toggle('mapdark',on);document.documentElement.dataset.theme=on?'dark':'light';b.setAttribute('aria-pressed',on);b.innerHTML=on?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2" fill="currentColor" stroke="none"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></svg>':'☾';if(typeof draw==='function')req();try{localStorage.setItem('dmf_mapdark',on?'1':'0')}catch(e){}};
- let on=matchMedia('(prefers-color-scheme: dark)').matches;try{const v=localStorage.getItem('dmf_mapdark');if(v!==null)on=v==='1'}catch(e){}set(on);b.onclick=()=>set(!fig.classList.contains('mapdark'))})();
+ let on=false;try{const v=localStorage.getItem('dmf_mapdark');if(v!==null)on=v==='1'}catch(e){}set(on);b.onclick=()=>set(!fig.classList.contains('mapdark'))})();
 (()=>{let st;try{st=JSON.parse(sessionStorage.getItem('dmf_st')||'null')}catch(e){}if(!st||!st.s)return;
  clearTimeout(introT);try{iv.pause()}catch(e){}intro.hidden=true;splash.hidden=true;stopMusic();
  tab=st.tab||'list';q=st.q||'';zoom=st.zoom||'';document.querySelectorAll('[data-t]').forEach(x=>x.setAttribute('aria-selected',x.dataset.t===tab));
