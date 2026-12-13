@@ -843,7 +843,7 @@ function playSprite(){iv.hidden=true;spr.hidden=false;intro.style.background='#f
  const img=new Image();let started=false;const go=()=>{if(started)return;started=true;step()};img.onload=go;img.onerror=endIntro;img.src='intro.png?v=1';setTimeout(go,1500)}
 intro.addEventListener('click',()=>{audioInit();unlocked=true;endIntro()});
 showGate();
-$('#spStart').onclick=()=>{audioInit();unlocked=true;if(!muted)startMusic();splash.classList.add('out');setTimeout(()=>{splash.hidden=true;draw()},350)};
+$('#spStart').onclick=()=>{audioInit();unlocked=true;if(!muted)startMusic();splash.classList.add('out');setTimeout(()=>{splash.hidden=true;draw();let gd='1';try{gd=localStorage.getItem('dm_guided')}catch(e){}if(!gd&&typeof guide==='function')setTimeout(()=>guide(0),500)},350)};
 
 const ICON_ON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>',ICON_OFF='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4z" fill="currentColor"/><path d="m22 9-6 6M16 9l6 6"/></svg>';let muted=false;try{muted=localStorage.getItem('dm_mute')==='1'}catch(e){}
 const muteB=$('#muteB');function setMuteUI(){muteB.innerHTML=muted?ICON_OFF:ICON_ON;muteB.setAttribute('aria-label',muted?'음악 켜기':'음악 끄기')}setMuteUI();
