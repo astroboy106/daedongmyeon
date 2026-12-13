@@ -191,7 +191,7 @@ button,.btn,label.bk{transition:scale .09s ease-out,filter .09s ease-out}
 #guide{position:fixed;inset:0;z-index:50}
 #guide .hole{position:fixed;border-radius:14px;box-shadow:0 0 0 9999px #000000b3;transition:all .35s ease;pointer-events:none}
 #guide .gbox{position:fixed;left:16px;right:16px;display:flex;align-items:flex-end;gap:10px;transition:top .35s ease}
-#guide .gbox img{width:72px;height:100px;image-rendering:pixelated;flex:none}
+#guide .gbox img{width:88px;height:102px;image-rendering:pixelated;flex:none}
 #guide .bub{position:relative;flex:1;background:#fff;color:#1f1d1a;border-radius:16px;padding:14px 16px 12px;font:700 18px/1.45 'Gowun Dodum','Pretendard Variable',sans-serif;margin-bottom:26px}
 #guide .bub:after{content:'';position:absolute;left:-9px;bottom:16px;border:9px solid transparent;border-right-color:#fff;border-left:0}
 #guide .gnav{display:flex;justify-content:space-between;align-items:center;margin-top:10px;font:600 14px 'Pretendard Variable',sans-serif;color:#6d665b}
@@ -766,7 +766,7 @@ function nickForm(after){let cur='';try{cur=localStorage.getItem('dm_nick')||''}
  panel.querySelector('[data-ok]').onclick=()=>{const v=$('#nk').value.trim();if(v.length<2)return toast('두 글자 이상 적어 주세요');if(BAD.test(v))return toast('다른 닉네임을 적어 주세요');try{localStorage.setItem('dm_nick',v)}catch(e){}closeSheet();toast('닉네임을 저장했어요');if(after)after();else render()}}
 
 const GSTEP=[['#fig','지도의 냉면그릇을 누르면<br>그 집 정보가 나와요'],['#addPlace','지금 계신 냉면집이 좋았다면<br>여기를 눌러 지도에 올려요'],['[data-t="log"]','다녀온 기록과 면달력은<br>나만 볼 수 있어요'],['[data-t="rank"]','맛있으면 그릇 하나!<br>그릇이 쌓이면 순위가 돼요']];
-function guide(i=0){let g=$('#guide');if(!g){g=document.createElement('div');g.id='guide';g.innerHTML='<div class="hole"></div><div class="gbox"><img src="like.png?v=1" alt=""><div class="bub"><div class="gt"></div><div class="gnav"><button class="gs">건너뛰기</button><span class="gc"></span><button class="gn">다음</button></div></div></div>';document.body.appendChild(g);g.querySelector('.gs').onclick=()=>gEnd();}
+function guide(i=0){let g=$('#guide');if(!g){g=document.createElement('div');g.id='guide';g.innerHTML='<div class="hole"></div><div class="gbox"><img src="guide_aj.png?v=1" alt=""><div class="bub"><div class="gt"></div><div class="gnav"><button class="gs">건너뛰기</button><span class="gc"></span><button class="gn">다음</button></div></div></div>';document.body.appendChild(g);g.querySelector('.gs').onclick=()=>gEnd();}
  const [sel,txt]=GSTEP[i],el=$(sel);if(!el){return gEnd()}
  el.scrollIntoView({block:'center'});
  requestAnimationFrame(()=>{const r=el.getBoundingClientRect(),h=g.querySelector('.hole'),pd=8;Object.assign(h.style,{left:(r.left-pd)+'px',top:(r.top-pd)+'px',width:(r.width+pd*2)+'px',height:(r.height+pd*2)+'px'});
