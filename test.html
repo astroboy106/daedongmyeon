@@ -61,7 +61,7 @@ html,body{touch-action:pan-y;overscroll-behavior:none}
 .sptop{position:absolute;left:0;right:0;top:0;height:calc(env(safe-area-inset-top,0px) + 4.9vh);background:#0f1b52 url(pattern.jpg) left bottom/auto 100% repeat-x;z-index:1;pointer-events:none}
 .spcr{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom,0px) + 3.6vh);text-align:center;font-size:12px;line-height:1.12;letter-spacing:.04em;color:#8b8b8b;pointer-events:none}
 .sp{position:relative;width:min(100vw,calc(100dvh*1080/1678));line-height:0}.sp img{width:100%;height:auto;display:block;-webkit-mask-image:linear-gradient(transparent 0,#000 5%,#000 86%,transparent 100%);mask-image:linear-gradient(transparent 0,#000 5%,#000 86%,transparent 100%)}
-#spStart{position:absolute;left:50%;top:42.01%;transform:translate(-50%,-50%);width:62%;height:40px;min-height:40px;border-radius:999px;background:linear-gradient(90deg,#24385a,#1b2c48);color:#fff;font:600 clamp(16px,4.6vw,20px)/1 'Pretendard Variable',Pretendard,sans-serif;letter-spacing:.5em;text-indent:.5em;box-shadow:0 6px 18px #1b2c4840;cursor:pointer;line-height:0}
+#spStart{position:absolute;left:50%;top:42.01%;transform:translate(-50%,-50%);width:62%;height:40px;min-height:40px;border-radius:999px;background:linear-gradient(90deg,#24385a,#1b2c48);color:#fff;font:700 clamp(17px,4.8vw,21px)/1 'Gowun Dodum','Pretendard Variable',sans-serif;letter-spacing:.5em;text-indent:.5em;box-shadow:0 6px 18px #1b2c4840;cursor:pointer;line-height:0}
 #spStart:active{transform:translate(-50%,-50%) scale(.97);background:#162540}
 .hint{position:absolute;left:10px;right:10px;bottom:10px;background:var(--ink);color:var(--bg);padding:10px 14px;border-radius:12px;font-size:14px;display:none}
 .hint.on{display:flex;justify-content:space-between;align-items:center;gap:8px}.hint button{color:var(--bg);text-decoration:underline;min-height:32px}
@@ -149,7 +149,7 @@ body{font-size:17px}.stat{font-size:15px;font-weight:600}.zoom button{font-size:
 html.pwa .topband{height:calc(env(safe-area-inset-top,0px) + 22px)}
 .tabs button[aria-selected=true],.rkt button[aria-pressed=true],.chips button[aria-pressed=true],.btn.pri,.zoom button[aria-pressed=true]{background:light-dark(#22304f,var(--ink));border-color:light-dark(#22304f,var(--ink));color:light-dark(#fff,var(--bg))}
 .tabs button,.rkt button,.rkf button,.chips button,.btn,.zoom button,.lkh h2,.calh b,.lkgo{font-family:'Gowun Dodum','Pretendard Variable',sans-serif;font-weight:700}
-.tabs{align-items:center}
+.tabs{align-items:center;background:var(--bg) url(wave.png?v=1) left center/auto 130px repeat-x;padding-bottom:12px}
 .tabs .add{border:0!important;background:none!important;padding:0 2px;min-height:0;display:flex;flex-direction:column;align-items:center;gap:3px;color:#b3342b}
 .seal{width:48px;height:48px;border-radius:10px;background:#b3342b;display:grid;grid-template-columns:1fr 1fr;place-items:center;padding:4px 5px;transform:rotate(-4deg);box-shadow:inset 0 0 0 1.5px #ffffff40,0 2px 6px #b3342b40}
 .seal i{font:700 18px/1 'Gowun Dodum',sans-serif;font-style:normal;color:#fff}
@@ -157,7 +157,7 @@ html.pwa .topband{height:calc(env(safe-area-inset-top,0px) + 22px)}
 </style></head><body>
 <div id="gate" hidden></div><div id="intro" aria-hidden="true"><video id="introV" src="intro.mp4?v=8" muted playsinline webkit-playsinline preload="auto"></video><div class="spr" hidden></div><div class="tap">화면을 탭하면 입장</div></div>
 <div id="splash" role="dialog" aria-label="대동면지도 시작 화면"><div class="sptop" aria-hidden="true"></div><div class="sp"><img src="splash_t.jpg?v=3" alt="대동면지도 - 냉면 마니아들을 위한 맛집 탐방 여정"><button id="spStart">시작</button></div><div class="spcr">astroboy_zeOn presents<br>v<span style="margin-left:.13em">1.01</span></div></div>
-<div class="topband" aria-hidden="true"></div><header><h1 class="logo"><img src="logo.png?v=2" alt="대동면지도" width="135" height="46"></h1><div class="stat" id="stat"></div><button id="muteB" aria-label="음악 끄기"></button></header>
+<header><h1 class="logo"><img src="logo.png?v=2" alt="대동면지도" width="135" height="46"></h1><div class="stat" id="stat"></div><button id="muteB" aria-label="음악 끄기"></button></header>
 <div class="mapwrap"><div class="fig" id="fig"><div id="tiles" aria-hidden="true"></div><div class="attr">© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a></div><svg id="map" aria-label="평양냉면집 약도"></svg></div>
 <div class="zoom" role="group" aria-label="지도 범위"><button data-z="k">전국</button><button data-z="s">서울</button><button data-z="a">수도권</button><button data-z="b">부산</button></div><div class="zoom zr" role="group" aria-label="확대 축소"><button data-f="in" aria-label="확대">＋</button><button data-f="out" aria-label="축소">－</button><button data-dk aria-label="지도 다크모드" id="dkB">☾</button></div>
 <div class="legend"><span><i style="border-color:var(--brass)"></i>평양</span><span><i style="border-color:var(--pink)"></i>진주</span><span><i style="border-color:var(--mil)"></i>밀면</span><span><i style="border-color:var(--mak)"></i>막국수</span><span><img id="lgBowl" alt="" style="width:16px;height:15px;image-rendering:pixelated;vertical-align:-3px;margin-right:3px">방문</span></div><div class="hint" id="hint"><span>지도에서 위치를 탭하세요</span><button id="hintX">취소</button></div></div>
