@@ -18,7 +18,7 @@
    PICTURE: 수도권 약도(한강) 위 놋쇠 핀, 탭하면 그 집 기록
    COLOUR: 흰 바탕, 메밀 회갈색 면, 놋 #a7802f, 무절임 분홍 포인트
    TYPE: 나눔명조(간판) + Noto Sans KR. LAYOUT: 상단 지도, 아래 목록/기록 탭 */
-:root{color-scheme:light dark;--bg:light-dark(#ccc,#151513);--ink:light-dark(#1f1d1a,#ece8e0);--soft:light-dark(#6d665b,#a9a296);--line:light-dark(#b8b4ad,#2e2c28);--buck:light-dark(#bfbcb6,#211f1c);--land:light-dark(#f4f1eb,#2b2824);--brass:light-dark(#a7802f,#d2a74c);--pink:light-dark(#c9506b,#e07890);--mil:light-dark(#3f8f5a,#6cc28a);--mak:light-dark(#7d5ba6,#b59ad8);--water:light-dark(#b9d6df,#243940);--card:light-dark(#fff,#1c1b19);--park:light-dark(#dfe8d3,#1f2a1d);--parkink:light-dark(#5b7a4a,#8fb07c);--road:light-dark(#fff,#3a3833);--case:light-dark(#d6d0c4,#151513);--hwy:light-dark(#dbcca5,#5b533c);--waterink:light-dark(#5d8590,#8db3bd)}
+:root{color-scheme:light dark;--bg:light-dark(#e6e6e6,#151513);--ink:light-dark(#1f1d1a,#ece8e0);--soft:light-dark(#6d665b,#a9a296);--line:light-dark(#d1cdc6,#2e2c28);--buck:light-dark(#d8d5cf,#211f1c);--land:light-dark(#f4f1eb,#2b2824);--brass:light-dark(#a7802f,#d2a74c);--pink:light-dark(#c9506b,#e07890);--mil:light-dark(#3f8f5a,#6cc28a);--mak:light-dark(#7d5ba6,#b59ad8);--water:light-dark(#b9d6df,#243940);--card:light-dark(#fff,#1c1b19);--park:light-dark(#dfe8d3,#1f2a1d);--parkink:light-dark(#5b7a4a,#8fb07c);--road:light-dark(#fff,#3a3833);--case:light-dark(#d6d0c4,#151513);--hwy:light-dark(#dbcca5,#5b533c);--waterink:light-dark(#5d8590,#8db3bd)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Pretendard Variable",Pretendard,-apple-system,system-ui,sans-serif;overflow-x:clip}
@@ -121,7 +121,7 @@ textarea.in{min-height:90px;resize:vertical}
 .rkr .nm{flex:1;min-width:0}.rkr .nm b{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rkr .nm small{color:var(--soft);font-size:12px}
 .rkr .c{font:800 17px "Pretendard Variable",Pretendard,-apple-system,system-ui,sans-serif;white-space:nowrap}.rkr .c small{font:400 11px "Pretendard Variable",Pretendard,-apple-system,system-ui,sans-serif;color:var(--soft);margin-left:2px}.rkr .c img{width:18px;height:17px;image-rendering:pixelated;vertical-align:-2px;margin-right:4px}
 .rkr .kd{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;vertical-align:1px}
-.rkr.t1{background:#a6a6a6}.rkr.t2{background:#b3b3b3}.rkr.t3{background:#bfbfbf}.rkr.t1,.rkr.t2,.rkr.t3{color:#1f1d1a}.rkr.t1 small,.rkr.t2 small,.rkr.t3 small{color:#2e2b27}.rkr.t1,.rkr.t2,.rkr.t3{border-radius:12px;border-bottom:0;margin-bottom:4px;padding-left:10px;padding-right:10px}.rkr.rkme{background:var(--buck);border-radius:12px;border:none;margin-top:6px;padding:11px 10px}
+.rkr.t1{background:#bfbfbf}.rkr.t2{background:#ccc}.rkr.t3{background:#d9d9d9}.rkr.t1,.rkr.t2,.rkr.t3{color:#1f1d1a}.rkr.t1 small,.rkr.t2 small,.rkr.t3 small{color:#2e2b27}.rkr.t1,.rkr.t2,.rkr.t3{border-radius:12px;border-bottom:0;margin-bottom:4px;padding-left:10px;padding-right:10px}.rkr.rkme{background:var(--buck);border-radius:12px;border:none;margin-top:6px;padding:11px 10px}
 
 .lkbt{display:flex;gap:8px;margin-top:22px}.lkbt .btn{min-height:52px;font-size:17px}.lkbt .btn:first-child{flex:0 0 30%}.lkbt .btn.pri{flex:1}
 body{font-size:17px}.stat{font-size:15px;font-weight:600}.zoom button{font-size:15px;font-weight:700}.legend{font-size:13px;font-weight:600}.hint{font-size:15px;font-weight:600}
@@ -141,7 +141,7 @@ body{font-size:17px}.stat{font-size:15px;font-weight:600}.zoom button{font-size:
 .caly{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.calmo{background:var(--buck);border:0;border-radius:12px;padding:8px;text-align:left;display:block!important;width:100%;min-height:0}.calmo b{font-size:15px}.calmo div{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;margin-top:4px}.calmo div i{height:9px;border-radius:2px;background:var(--line)}.calmo div i.e{background:none}.calmo div i.v{background:var(--brass)}.calmo div i.v2{background:light-dark(#5b3f12,#f0c66a)}.calmo small{display:block;font-size:12px;color:var(--soft);margin-top:4px;font-weight:600}
 .calrep{margin-top:12px;background:var(--ink);color:var(--bg);border-radius:14px;padding:12px 14px}.calrep b{font:800 20px "Pretendard Variable",Pretendard,-apple-system,system-ui,sans-serif}.calrep div{font-size:14px;opacity:.85}
 
-.tabs button[aria-selected=false],.tabs .add,.rkt button[aria-pressed=false],.rkf button[aria-pressed=false],.chips button[aria-pressed=false],.lkbt .btn:first-child{background:light-dark(#b4b4b4,transparent)}
+.tabs button[aria-selected=false],.tabs .add,.rkt button[aria-pressed=false],.rkf button[aria-pressed=false],.chips button[aria-pressed=false],.lkbt .btn:first-child{background:light-dark(#cecece,transparent)}
 
 .tabs .add{font-family:'Gowun Dodum','Pretendard Variable',sans-serif;font-weight:700;font-size:21px;color:light-dark(#382b10,#d2a74c);border-color:light-dark(#382b10,#d2a74c)}
 </style></head><body>
