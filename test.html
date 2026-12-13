@@ -163,7 +163,7 @@ html.pwa .topband{height:calc(env(safe-area-inset-top,0px) + 22px)}
 
 .tabs button[role=tab],.rkt button{font-size:19px}.rkf button{font-size:17px}.chips button{font-size:18px}.zoom button{font-size:18px}.btn,.lkbt .btn{font-size:19px}
 
-.lkalt{font-size:18px!important;color:light-dark(#22304f,#9fb3dd)!important;font-weight:600}
+.lkalt{line-height:1.45;font-size:18px!important;color:light-dark(#22304f,#9fb3dd)!important;font-weight:600}
 </style></head><body>
 <div id="gate" hidden></div><div id="intro" aria-hidden="true"><video id="introV" src="intro.mp4?v=8" muted playsinline webkit-playsinline preload="auto"></video><div class="spr" hidden></div><div class="tap">화면을 탭하면 입장</div></div>
 <div id="splash" role="dialog" aria-label="대동면지도 시작 화면"><div class="sptop" aria-hidden="true"></div><div class="sp"><img src="splash_t.jpg?v=3" alt="대동면지도 - 냉면 마니아들을 위한 맛집 탐방 여정"><button id="spStart">시작</button></div><div class="spcr">astroboy_zeOn presents<br>v<span style="margin-left:.13em">1.01</span></div></div>
@@ -730,7 +730,7 @@ function likeForm(){const L={n:'',ad:'',k:'',lat:null,lng:null,a:'',st:'wait'};
  <label class="f" for="lka">면옥 주소</label><input class="in" id="lka" value="${esc(L.ad)}" placeholder="예: 서울 중구 을지로 118" maxlength="60"><div class="lkhint">주소 위치와 지금 위치가 50m 안이어야 올릴 수 있어요</div>
  <label class="f">종류</label><div class="chips">${KIND.map(k=>`<button data-kd="${k[0]}" aria-pressed="${L.k===k[0]&&L.kset?'true':'false'}">${k[1]}</button>`).join('')}</div>
  <div class="lkbt"><button class="btn" data-x>닫기</button><button class="btn pri" data-go>지도에 올려 알리기</button></div>
- <button class="lkalt" data-alt>지금 면옥에 없나요? 나만 보는 기록으로 추가하기</button>`);
+ <button class="lkalt" data-alt>지금 면옥에 없나요?<br>나만 보는 기록으로 추가하기</button>`);
   panel.classList.add('likep');
   const grab=()=>{L.n=$('#lkn').value.trim();L.ad=$('#lka').value.trim()};
   panel.querySelectorAll('[data-kd]').forEach(b=>b.onclick=()=>{grab();L.k=b.dataset.kd;L.kset=1;paint()});
