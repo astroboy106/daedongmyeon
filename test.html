@@ -185,10 +185,22 @@ button,.btn,label.bk{transition:scale .09s ease-out,filter .09s ease-out}
 .bowlbtn img{width:30px;height:28.5px;image-rendering:pixelated}.bowlbtn img.pop{animation:sealpop .32s ease-out}
 .bwc{font-size:14px;color:var(--soft);font-weight:500}.bwc b{font-size:19px;color:var(--ink);font-weight:800}
 .rkme{cursor:pointer}
+
+.hdb{display:flex;gap:6px;align-items:center;margin-left:auto;flex:none}header{flex-wrap:nowrap!important}#stat{min-width:0;flex:1}
+#helpB{width:40px;height:40px;min-height:40px;border-radius:50%;border:1.5px solid light-dark(#9a9a9a,var(--line));background:light-dark(#fff,transparent);font:700 20px/1 'Gowun Dodum',sans-serif;color:light-dark(#22304f,#dfe6f5)}
+#guide{position:fixed;inset:0;z-index:50}
+#guide .hole{position:fixed;border-radius:14px;box-shadow:0 0 0 9999px #000000b3;transition:all .35s ease;pointer-events:none}
+#guide .gbox{position:fixed;left:16px;right:16px;display:flex;align-items:flex-end;gap:10px;transition:top .35s ease}
+#guide .gbox img{width:72px;height:100px;image-rendering:pixelated;flex:none}
+#guide .bub{position:relative;flex:1;background:#fff;color:#1f1d1a;border-radius:16px;padding:14px 16px 12px;font:700 18px/1.45 'Gowun Dodum','Pretendard Variable',sans-serif;margin-bottom:26px}
+#guide .bub:after{content:'';position:absolute;left:-9px;bottom:16px;border:9px solid transparent;border-right-color:#fff;border-left:0}
+#guide .gnav{display:flex;justify-content:space-between;align-items:center;margin-top:10px;font:600 14px 'Pretendard Variable',sans-serif;color:#6d665b}
+#guide .gnav button{min-height:36px;padding:0 14px;border-radius:10px;font:700 16px 'Gowun Dodum',sans-serif}
+#guide .gnav .gn{background:#22304f;color:#fff}#guide .gnav .gs{color:#6d665b}
 </style></head><body><button id="toTop" aria-label="맨 위로" hidden>↑</button>
 <div id="gate" hidden></div><div id="intro" aria-hidden="true"><video id="introV" src="intro.mp4?v=9" muted playsinline webkit-playsinline preload="auto"></video><div class="spr" hidden></div><div class="tap">화면을 탭하면 입장</div></div>
 <div id="splash" role="dialog" aria-label="대동면지도 시작 화면"><div class="sptop" aria-hidden="true"></div><div class="sp"><img src="splash_t.jpg?v=3" alt="대동면지도 - 냉면 마니아들을 위한 맛집 탐방 여정"><button id="spStart">시작</button></div><div class="spcr">astroboy_zeOn presents<br>v<span style="margin-left:.13em">1.01</span></div></div>
-<header><h1 class="logo"><img src="logo.png?v=2" alt="대동면지도" width="135" height="46"></h1><div class="stat" id="stat"></div><button id="muteB" aria-label="음악 끄기"></button></header>
+<header><h1 class="logo"><img src="logo.png?v=2" alt="대동면지도" width="135" height="46"></h1><div class="stat" id="stat"></div><div class="hdb"><button id="helpB" aria-label="도움말">?</button><button id="muteB" aria-label="음악 끄기"></button></div></header>
 <div class="mapwrap"><div class="fig" id="fig"><div id="tiles" aria-hidden="true"></div><div class="attr">© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a></div><svg id="map" aria-label="평양냉면집 약도"></svg></div>
 <div class="zoom" role="group" aria-label="지도 범위"><button data-z="k">전국</button><button data-z="s">서울</button><button data-z="a">수도권</button><button data-z="b">부산</button></div><div class="zoom zr" role="group" aria-label="확대 축소"><button data-f="in" aria-label="확대">＋</button><button data-f="out" aria-label="축소">－</button><button data-dk aria-label="지도 다크모드" id="dkB">☾</button></div>
 <div class="legend"><span><i style="border-color:var(--brass)"></i>평양</span><span><i style="border-color:var(--pink)"></i>진주</span><span><i style="border-color:var(--mil)"></i>밀면</span><span><i style="border-color:var(--mak)"></i>막국수</span><span><img id="lgBowl" alt="" style="width:16px;height:15px;image-rendering:pixelated;vertical-align:-3px;margin-right:3px">방문</span></div><div class="hint" id="hint"><span>지도에서 위치를 탭하세요</span><button id="hintX">취소</button></div></div>
@@ -752,6 +764,16 @@ function nickForm(after){let cur='';try{cur=localStorage.getItem('dm_nick')||''}
  openSheet(`<div class="bar"><h2>닉네임</h2><button class="btn" data-x>닫기</button></div><div class="sub" style="margin-bottom:10px">순위와 발견자 이름으로 보여요</div><label class="f" for="nk">닉네임 (2~10자)</label><input class="in" id="nk" maxlength="10" value="${esc(cur)}" placeholder="예: 냉면소년"><button class="btn pri lkgo" data-ok>저장</button>`);
  panel.querySelector('[data-x]').onclick=closeSheet;
  panel.querySelector('[data-ok]').onclick=()=>{const v=$('#nk').value.trim();if(v.length<2)return toast('두 글자 이상 적어 주세요');if(BAD.test(v))return toast('다른 닉네임을 적어 주세요');try{localStorage.setItem('dm_nick',v)}catch(e){}closeSheet();toast('닉네임을 저장했어요');if(after)after();else render()}}
+
+const GSTEP=[['#fig','지도의 냉면그릇을 누르면<br>그 집 정보가 나와요'],['#addPlace','지금 계신 냉면집이 좋았다면<br>여기를 눌러 지도에 올려요'],['[data-t="log"]','다녀온 기록과 면달력은<br>나만 볼 수 있어요'],['[data-t="rank"]','맛있으면 그릇 하나!<br>그릇이 쌓이면 순위가 돼요']];
+function guide(i=0){let g=$('#guide');if(!g){g=document.createElement('div');g.id='guide';g.innerHTML='<div class="hole"></div><div class="gbox"><img src="like.png?v=1" alt=""><div class="bub"><div class="gt"></div><div class="gnav"><button class="gs">건너뛰기</button><span class="gc"></span><button class="gn">다음</button></div></div></div>';document.body.appendChild(g);g.querySelector('.gs').onclick=()=>gEnd();}
+ const [sel,txt]=GSTEP[i],el=$(sel);if(!el){return gEnd()}
+ el.scrollIntoView({block:'center'});
+ requestAnimationFrame(()=>{const r=el.getBoundingClientRect(),h=g.querySelector('.hole'),pd=8;Object.assign(h.style,{left:(r.left-pd)+'px',top:(r.top-pd)+'px',width:(r.width+pd*2)+'px',height:(r.height+pd*2)+'px'});
+  const box=g.querySelector('.gbox'),below=r.bottom+150<innerHeight;box.style.top=(below?r.bottom+pd+10:Math.max(10,r.top-pd-150))+'px'});
+ g.querySelector('.gt').innerHTML=txt;g.querySelector('.gc').textContent=(i+1)+' / '+GSTEP.length;const n=g.querySelector('.gn');n.textContent=i===GSTEP.length-1?'시작하기':'다음';n.onclick=()=>i===GSTEP.length-1?gEnd():guide(i+1)}
+function gEnd(){const g=$('#guide');if(g)g.remove();try{localStorage.setItem('dm_guided','1')}catch(e){}scrollTo({top:0,behavior:'smooth'})}
+$('#helpB').onclick=()=>guide(0);
 const BAD=/씨발|시발|ㅅㅂ|ㅆㅂ|병신|ㅂㅅ|좆|존나|졸라|개새|새끼|지랄|염병|닥쳐|꺼져|fuck|shit|bitch/i;
 const nrm=s=>(s||'').replace(/\s+/g,'').replace(/본점$/,'').toLowerCase();
 function dist(a,b,c,d){const R=6371e3,r=Math.PI/180,x=(d-b)*r*Math.cos((a+c)/2*r),y=(c-a)*r;return Math.hypot(x,y)*R}
