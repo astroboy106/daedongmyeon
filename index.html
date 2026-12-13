@@ -486,7 +486,7 @@ function nmLoad(){if(!TILESOK||NM)return;const sc=document.createElement('script
   nmBox.style.pointerEvents='auto';svg.style.display='none';
   naver.maps.Event.addListener(NM,'idle',nmIdle);
   pzInit();
-  {let d0=null;nmBox.addEventListener('pointerdown',e=>{const t=e.target.closest&&e.target.closest('[data-mid]');d0=t&&e.isPrimary?{id:t.dataset.mid,x:e.clientX,y:e.clientY,t:Date.now()}:null},true);
+  {let d0=null;nmBox.addEventListener('pointerdown',e=>{const t=(e.target.closest&&e.target.closest('[data-mid]'))||document.elementsFromPoint(e.clientX,e.clientY).find(x=>x.dataset&&x.dataset.mid&&nmBox.contains(x));d0=t&&e.isPrimary?{id:t.dataset.mid,x:e.clientX,y:e.clientY,t:Date.now()}:null},true);
    nmBox.addEventListener('pointermove',e=>{if(d0&&Math.hypot(e.clientX-d0.x,e.clientY-d0.y)>10)d0=null},true);
    nmBox.addEventListener('pointercancel',()=>{d0=null},true);
    nmBox.addEventListener('pointerup',e=>{const d=d0;d0=null;if(!d||picking||PZ||Date.now()-d.t>600||Math.hypot(e.clientX-d.x,e.clientY-d.y)>10)return;openPlace(d.id)},true)}
@@ -597,6 +597,7 @@ svg.addEventListener('pointermove',e=>{if(!ptr.has(e.pointerId))return;ptr.set(e
  if(ptr.size>1&&gst.d&&g.d){const W=fig.clientWidth,H=fig.clientHeight,[la,ln]=proj(W,H).inv(gst.x,gst.y);VW.s=Math.max(SMIN,Math.min(SMAX,VW.s*g.d/gst.d));VW.lng=ln-(g.x-W/2)/(K*VW.s);VW.lat=MYi(MY(la)+(g.y-H/2)/(K*VW.s))}
  else{VW.lng-=dx/(K*VW.s);VW.lat=MYi(MY(VW.lat)+dy/(K*VW.s))}zoom='';gst=g;req()});
 function up(e){if(!ptr.has(e.pointerId))return;const p=rel(e);ptr.delete(e.pointerId);gst=ptr.size?gesture():null;if(ptr.size||moved||e.type==='pointercancel')return;
+ if(!picking){const el=document.elementFromPoint(e.clientX,e.clientY),g=el&&el.closest('.pin');if(g){lastTap=0;openPlace(g.dataset.id);return}}
  const now=Date.now();if(now-lastTap<300&&!picking){lastTap=0;zoomAt(p[0],p[1],2);return}lastTap=now;
  if(picking){const[la,ln]=proj(fig.clientWidth,fig.clientHeight).inv(p[0],p[1]);const cb=picking;stopPick();cb(la,ln);return}
  const el=document.elementFromPoint(e.clientX,e.clientY),g=el&&el.closest('.pin');if(g)openPlace(g.dataset.id)}
