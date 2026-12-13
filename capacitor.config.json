@@ -1,0 +1,9 @@
+{
+  "appId": "com.astroboy106.daedongmyeon",
+  "appName": "대동면지도",
+  "webDir": "www",
+  "ios": {
+    "contentInset": "never",
+    "backgroundColor": "#f2f2f2"
+  }
+}
