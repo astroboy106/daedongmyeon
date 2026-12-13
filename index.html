@@ -178,6 +178,13 @@ button,.btn,label.bk{transition:scale .09s ease-out,filter .09s ease-out}
 .seal.pop{animation:sealpop .32s ease-out}
 
 .links a{font-family:'Gowun Dodum','Pretendard Variable',sans-serif;font-weight:700;font-size:19px}
+
+.bowlrow{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:2px 0 12px}
+.bowlbtn{display:inline-flex;align-items:center;gap:8px;border:2px solid light-dark(#22304f,#9fb3dd);border-radius:12px;padding:0 14px;min-height:48px;font:700 18px 'Gowun Dodum','Pretendard Variable',sans-serif;color:light-dark(#22304f,#dfe6f5);background:light-dark(#fff,transparent)}
+.bowlbtn.on{background:light-dark(#22304f,#3a5180);color:#fff}
+.bowlbtn img{width:30px;height:28.5px;image-rendering:pixelated}.bowlbtn img.pop{animation:sealpop .32s ease-out}
+.bwc{font-size:14px;color:var(--soft);font-weight:500}.bwc b{font-size:19px;color:var(--ink);font-weight:800}
+.rkme{cursor:pointer}
 </style></head><body><button id="toTop" aria-label="맨 위로" hidden>↑</button>
 <div id="gate" hidden></div><div id="intro" aria-hidden="true"><video id="introV" src="intro.mp4?v=9" muted playsinline webkit-playsinline preload="auto"></video><div class="spr" hidden></div><div class="tap">화면을 탭하면 입장</div></div>
 <div id="splash" role="dialog" aria-label="대동면지도 시작 화면"><div class="sptop" aria-hidden="true"></div><div class="sp"><img src="splash_t.jpg?v=3" alt="대동면지도 - 냉면 마니아들을 위한 맛집 탐방 여정"><button id="spStart">시작</button></div><div class="spcr">astroboy_zeOn presents<br>v<span style="margin-left:.13em">1.01</span></div></div>
@@ -616,9 +623,11 @@ sheet.addEventListener('click',e=>{if(e.target===sheet)closeSheet()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeSheet();stopPick()}});
 function openPlace(id){sel=id;draw();const p=allPlaces().find(x=>x.id===id);if(!p)return;const a=avg(id),V=pv(id),qn=encodeURIComponent(p.n+' '+p.a.split(' ').slice(0,2).join(' '));
  const box=$('#info');box.hidden=false;document.body.classList.add('sel');box.innerHTML=(`<div class="bar"><h2>${esc(p.n)}</h2><button class="btn" data-x>닫기</button></div><div class="sub">${KN(p.k)+' · '}${esc(p.a)}${a?` · 내 평균 ${a.toFixed(1)} (${V.length}회)`:' · 아직 안 가봄'}${(!p.ok&&!p.mine&&!POS[p.id]&&!p.geo)?' · <span style="color:#d9a441">위치 미확인</span>':''}</div>
+ <div class="bowlrow"><button class="bowlbtn${BW().has(p.id)?' on':''}" data-bw><img src="${BOWL}" alt="">${BW().has(p.id)?'한 그릇 줬어요':'맛있었어! 한 그릇'}</button><span class="bwc"><b>${bowlCnt(p).toLocaleString()}</b> 그릇 · 발견 ${esc(p.liked?NICK():'대동면지도')}</span></div>
  <div class="links"><a href="https://map.naver.com/p/search/${qn}" target="_blank" rel="noopener">네이버 지도</a><a href="https://map.kakao.com/?q=${qn}" target="_blank" rel="noopener">카카오맵</a>${p.mine?`<button class="btn" data-ep>면옥 수정</button>`:`<button class="btn" data-mv>위치 고치기</button>`}</div>
  <button class="btn pri" style="width:100%" data-nv>+ 기록 추가</button>${V.map(vcard).join('')}`);
  box.querySelector('[data-x]').onclick=closeInfo;box.querySelector('[data-nv]').onclick=()=>visitForm({pid:id});
+ box.querySelector('[data-bw]').onclick=()=>giveBowl(id);
  const ep=box.querySelector('[data-ep]');if(ep)ep.onclick=()=>placeForm({...p});
  const mv=box.querySelector('[data-mv]');if(mv)mv.onclick=()=>{$('#hint span').textContent=p.n+' 위치를 지도에서 탭하세요';startPick(async(la,ln)=>{$('#hint span').textContent='지도에서 위치를 탭하세요';if(await save('pos_'+p.id,{kind:'pos',pid:p.id,lat:+la.toFixed(6),lng:+ln.toFixed(6)})){toast('위치를 고쳤습니다');openPlace(p.id)}})};
  box.querySelectorAll('[data-ev]').forEach(b=>b.onclick=()=>visitForm(visits.find(v=>v.id===b.dataset.ev)));
@@ -681,17 +690,18 @@ function rankView(m){
  let h=`<div class="rkt"><button data-rt="shop" aria-pressed="${rkT==='shop'}">면옥</button><button data-rt="user" aria-pressed="${rkT==='user'}">면神</button></div>`;
  if(rkT==='shop'){
   h+=`<div class="rkf">${REG.map(r=>`<button data-rr="${r[0]}" aria-pressed="${rkR===r[0]}">${r[0]}</button>`).join('')}</div>`;
-  const L=allPlaces().filter(p=>(rkR==='전국'||regOf(p.a)===rkR)&&(rkK==='*'||(p.k||'')===rkK)).map(p=>({p,c:p.liked?1:20+hsh(p.id)%460,f:p.liked?NICK():'대동면지도'})).sort((a,b)=>b.c-a.c||a.p.n.localeCompare(b.p.n,'ko')).slice(0,50);
+  const L=allPlaces().filter(p=>(rkR==='전국'||regOf(p.a)===rkR)&&(rkK==='*'||(p.k||'')===rkK)).map(p=>({p,c:bowlCnt(p),f:p.liked?NICK():'대동면지도'})).sort((a,b)=>b.c-a.c||a.p.n.localeCompare(b.p.n,'ko')).slice(0,50);
   h+=L.length?L.map((o,i)=>`<button class="rkr" data-id="${esc(o.p.id)}"><span class="n">${i+1}</span><span class="nm"><b><span class="kd" style="background:${KC(o.p.k)}"></span>${esc(o.p.n)}</b><small>발견 ${esc(o.f)}</small></span><span class="c"><img src="${BOWL}" alt="">${o.c.toLocaleString()}<small>그릇</small></span></button>`).join(''):'<div class="empty">이 조건의 면옥이 아직 없어요</div>';
  }else{
   const U=[['냉면소년',38,1204],['진주사람',27,880],['부산밀면',21,640],['메밀향',15,402],['평냉일기',12,333],['을지로냉면',9,251],['육수한모금',8,190],['면스플레인',6,141],['동치미국물',5,120],['수육한점',4,96]];
   h+=`<div class="note" style="margin:0 0 4px">그릇을 받은 등록 면옥 수 기준</div>`+U.map((u,i)=>`<div class="rkr${i<3?' t'+(i+1):''}">${i<3?`<img class="aj" src="rk${i+1}.png?v=2" alt="${i+1}위">`:`<span class="n">${i+1}</span>`}<span class="nm"><b>${esc(u[0])}</b>${i<3?`<small>${['금','은','동'][i]}그릇 · 받은 그릇 ${u[2].toLocaleString()}</small>`:''}</span><span class="c">${u[1]}<small>곳</small></span></div>`).join('');
   const myR=U.filter(u=>u[1]>myN).length+1;
-  h+=`<div class="rkr rkme"><span class="n" style="font:700 14px 'Pretendard Variable',Pretendard,sans-serif">나</span><span class="nm"><b>${esc(NICK())} · ${myR}위</b><small>받은 그릇 0</small></span><span class="c">${myN}<small>곳</small></span></div>`;
+  h+=`<div class="rkr rkme" data-nick role="button" title="닉네임 바꾸기"><span class="n" style="font:700 14px 'Pretendard Variable',Pretendard,sans-serif">나</span><span class="nm"><b>${esc(NICK())} · ${myR}위</b><small>받은 그릇 0</small></span><span class="c">${myN}<small>곳</small></span></div>`;
  }
  h+=`<div class="note">지금은 예시 순위입니다. 서버를 연결하면 실제 그릇 수로 바뀝니다</div>`;
  m.innerHTML=h;
  m.querySelectorAll('[data-rt]').forEach(b=>b.onclick=()=>{rkT=b.dataset.rt;render()});
+ const nkb=m.querySelector('[data-nick]');if(nkb)nkb.onclick=()=>nickForm();
  m.querySelectorAll('[data-rr]').forEach(b=>b.onclick=()=>{rkR=b.dataset.rr;render()});
  m.querySelectorAll('.rkr[data-id]').forEach(b=>b.onclick=()=>{const p=allPlaces().find(x=>x.id===b.dataset.id);if(!p)return;const s15=256*2**15/360/K;VW.lat=p.lat;VW.lng=p.lng;if(!(VW.s>=s15))VW.s=s15;zoom='';openPlace(p.id);try{fig.scrollIntoView({behavior:'smooth',block:'start'})}catch(_){}});
 }
@@ -732,11 +742,21 @@ function calView(m){
  m.querySelectorAll('[data-cd]').forEach(b=>b.onclick=()=>{calD=calD===b.dataset.cd?null:b.dataset.cd;render()});
  m.querySelectorAll('[data-mo]').forEach(b=>b.onclick=()=>{calM=+b.dataset.mo;calMode='m';calD=null;render()});
 }
+
+const BW=()=>{try{return new Set(JSON.parse(localStorage.getItem('dm_bowls')||'[]'))}catch(e){return new Set()}};
+const bwSave=st=>{try{localStorage.setItem('dm_bowls',JSON.stringify([...st]))}catch(e){}};
+const bowlCnt=p=>(p.liked?0:20+hsh(p.id)%460)+(BW().has(p.id)?1:0);
+const hasNick=()=>{try{return !!localStorage.getItem('dm_nick')}catch(e){return true}};
+function giveBowl(id){if(!hasNick())return nickForm(()=>{openPlace(id);giveBowl(id)});const st=BW(),on=!st.has(id);if(on)st.add(id);else st.delete(id);bwSave(st);openPlace(id);toast(on?'그릇 하나 담았어요':'그릇을 거뒀어요');if(on){const im=$('#info [data-bw] img');if(im){im.classList.remove('pop');void im.offsetWidth;im.classList.add('pop')}}if(tab==='rank')render()}
+function nickForm(after){let cur='';try{cur=localStorage.getItem('dm_nick')||''}catch(e){}
+ openSheet(`<div class="bar"><h2>닉네임</h2><button class="btn" data-x>닫기</button></div><div class="sub" style="margin-bottom:10px">순위와 발견자 이름으로 보여요</div><label class="f" for="nk">닉네임 (2~10자)</label><input class="in" id="nk" maxlength="10" value="${esc(cur)}" placeholder="예: 냉면소년"><button class="btn pri lkgo" data-ok>저장</button>`);
+ panel.querySelector('[data-x]').onclick=closeSheet;
+ panel.querySelector('[data-ok]').onclick=()=>{const v=$('#nk').value.trim();if(v.length<2)return toast('두 글자 이상 적어 주세요');if(BAD.test(v))return toast('다른 닉네임을 적어 주세요');try{localStorage.setItem('dm_nick',v)}catch(e){}closeSheet();toast('닉네임을 저장했어요');if(after)after();else render()}}
 const BAD=/씨발|시발|ㅅㅂ|ㅆㅂ|병신|ㅂㅅ|좆|존나|졸라|개새|새끼|지랄|염병|닥쳐|꺼져|fuck|shit|bitch/i;
 const nrm=s=>(s||'').replace(/\s+/g,'').replace(/본점$/,'').toLowerCase();
 function dist(a,b,c,d){const R=6371e3,r=Math.PI/180,x=(d-b)*r*Math.cos((a+c)/2*r),y=(c-a)*r;return Math.hypot(x,y)*R}
 function geoAddr(q){return new Promise(res=>{try{naver.maps.Service.geocode({query:q},(st,r)=>{try{const a=r.v2.addresses[0];if(!a)return res(null);res({lat:+a.y,lng:+a.x,a:(a.roadAddress||a.jibunAddress||q).replace(/^(서울특별시|부산광역시|인천광역시|대구광역시|광주광역시|대전광역시|울산광역시)/,m=>m.slice(0,2))})}catch(e){res(null)}})}catch(e){res(null)}})}
-function likeForm(){const L={n:'',ad:'',k:'',lat:null,lng:null,a:'',st:'wait'};
+function likeForm(){if(!hasNick())return nickForm(likeForm);const L={n:'',ad:'',k:'',lat:null,lng:null,a:'',st:'wait'};
  const paint=()=>{openSheet(`<div class="lkh"><img src="like.png?v=1" alt=""><div><h2>난 좋았어!</h2><div class="sub">지금 계신 냉면집을 지도에 올려 주세요</div></div></div>
  <div class="lkloc ${L.st==='ok'?'ok':L.st==='no'?'no':''}">● ${L.st==='ok'?'현재 위치 확인됨'+(L.a?' · '+esc(L.a):''):L.st==='no'?'위치를 확인할 수 없어요':'현재 위치 확인 중'}</div>
  <label class="f" for="lkn">면옥 이름</label><input class="in" id="lkn" value="${esc(L.n)}" placeholder="예: 을지면옥" maxlength="30">
