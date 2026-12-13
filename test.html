@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#ffffff">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&text=%EB%82%9C%20%EC%A2%8B%EC%95%98%EC%96%B4!&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&display=swap" rel="stylesheet">
 <style>
 /* VOICE: 조용한 개인 기록장. 슴슴한 육수처럼 담백
    IDEA: 면옥 벽에 붙은 차림표 + 놋그릇
@@ -144,15 +144,25 @@ body{font-size:17px}.stat{font-size:15px;font-weight:600}.zoom button{font-size:
 .tabs button[aria-selected=false],.tabs .add,.rkt button[aria-pressed=false],.rkf button[aria-pressed=false],.chips button[aria-pressed=false],.lkbt .btn:first-child{background:light-dark(#dadada,transparent)}
 
 .tabs .add{font-family:'Gowun Dodum','Pretendard Variable',sans-serif;font-weight:700;font-size:21px;color:light-dark(#382b10,#d2a74c);border-color:light-dark(#382b10,#d2a74c)}
+
+.topband{height:calc(env(safe-area-inset-top,0px) + 22px);background:#0f1b52 url(pattern.jpg) left bottom/auto 100% repeat-x}
+html.pwa .topband{height:calc(env(safe-area-inset-top,0px) + 22px)}
+.tabs button[aria-selected=true],.rkt button[aria-pressed=true],.chips button[aria-pressed=true],.btn.pri,.zoom button[aria-pressed=true]{background:light-dark(#22304f,var(--ink));border-color:light-dark(#22304f,var(--ink));color:light-dark(#fff,var(--bg))}
+.tabs button,.rkt button,.rkf button,.chips button,.btn,.zoom button,.lkh h2,.calh b,.lkgo{font-family:'Gowun Dodum','Pretendard Variable',sans-serif;font-weight:700}
+.tabs{align-items:center}
+.tabs .add{border:0!important;background:none!important;padding:0 2px;min-height:0;display:flex;flex-direction:column;align-items:center;gap:3px;color:#b3342b}
+.seal{width:48px;height:48px;border-radius:10px;background:#b3342b;display:grid;grid-template-columns:1fr 1fr;place-items:center;padding:4px 5px;transform:rotate(-4deg);box-shadow:inset 0 0 0 1.5px #ffffff40,0 2px 6px #b3342b40}
+.seal i{font:700 18px/1 'Gowun Dodum',sans-serif;font-style:normal;color:#fff}
+.tabs .add small{font:700 12px/1 'Gowun Dodum',sans-serif;color:light-dark(#b3342b,#e06a5f)}
 </style></head><body>
 <div id="gate" hidden></div><div id="intro" aria-hidden="true"><video id="introV" src="intro.mp4?v=8" muted playsinline webkit-playsinline preload="auto"></video><div class="spr" hidden></div><div class="tap">화면을 탭하면 입장</div></div>
 <div id="splash" role="dialog" aria-label="대동면지도 시작 화면"><div class="sptop" aria-hidden="true"></div><div class="sp"><img src="splash_t.jpg?v=3" alt="대동면지도 - 냉면 마니아들을 위한 맛집 탐방 여정"><button id="spStart">시작</button></div><div class="spcr">astroboy_zeOn presents<br>v<span style="margin-left:.13em">1.01</span></div></div>
-<header><h1 class="logo"><img src="logo.png?v=2" alt="대동면지도" width="135" height="46"></h1><div class="stat" id="stat"></div><button id="muteB" aria-label="음악 끄기"></button></header>
+<div class="topband" aria-hidden="true"></div><header><h1 class="logo"><img src="logo.png?v=2" alt="대동면지도" width="135" height="46"></h1><div class="stat" id="stat"></div><button id="muteB" aria-label="음악 끄기"></button></header>
 <div class="mapwrap"><div class="fig" id="fig"><div id="tiles" aria-hidden="true"></div><div class="attr">© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a></div><svg id="map" aria-label="평양냉면집 약도"></svg></div>
 <div class="zoom" role="group" aria-label="지도 범위"><button data-z="k">전국</button><button data-z="s">서울</button><button data-z="a">수도권</button><button data-z="b">부산</button></div><div class="zoom zr" role="group" aria-label="확대 축소"><button data-f="in" aria-label="확대">＋</button><button data-f="out" aria-label="축소">－</button><button data-dk aria-label="지도 다크모드" id="dkB">☾</button></div>
 <div class="legend"><span><i style="border-color:var(--brass)"></i>평양</span><span><i style="border-color:var(--pink)"></i>진주</span><span><i style="border-color:var(--mil)"></i>밀면</span><span><i style="border-color:var(--mak)"></i>막국수</span><span><img id="lgBowl" alt="" style="width:16px;height:15px;image-rendering:pixelated;vertical-align:-3px;margin-right:3px">방문</span></div><div class="hint" id="hint"><span>지도에서 위치를 탭하세요</span><button id="hintX">취소</button></div></div>
 <section class="info" id="info" hidden></section>
-<div class="tabs" role="tablist"><button role="tab" data-t="list" aria-selected="true">면옥</button><button role="tab" data-t="log" aria-selected="false">내 면생활</button><button role="tab" data-t="rank" aria-selected="false">순위</button><button class="add" id="addPlace">난 좋았어!</button></div>
+<div class="tabs" role="tablist"><button role="tab" data-t="list" aria-selected="true">면옥</button><button role="tab" data-t="log" aria-selected="false">내 면생활</button><button role="tab" data-t="rank" aria-selected="false">순위</button><button class="add" id="addPlace" aria-label="난 좋았어!"><span class="seal" aria-hidden="true"><i>난</i><i>좋</i><i>았</i><i>어</i></span><small>난 좋았어!</small></button></div>
 <main id="main"></main>
 <div class="sheet" id="sheet"><div class="panel" id="panel" role="dialog" aria-modal="true"></div></div>
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="사진 크게 보기"><img id="lbImg" alt=""><button class="lbx" id="lbX" aria-label="닫기">×</button><button class="lbn lbp" id="lbP" aria-label="이전 사진">‹</button><button class="lbn lbq" id="lbN" aria-label="다음 사진">›</button><div class="lbc" id="lbC"></div></div>
