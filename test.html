@@ -765,11 +765,11 @@ function nickForm(after){let cur='';try{cur=localStorage.getItem('dm_nick')||''}
  panel.querySelector('[data-x]').onclick=closeSheet;
  panel.querySelector('[data-ok]').onclick=()=>{const v=$('#nk').value.trim();if(v.length<2)return toast('두 글자 이상 적어 주세요');if(BAD.test(v))return toast('다른 닉네임을 적어 주세요');try{localStorage.setItem('dm_nick',v)}catch(e){}closeSheet();toast('닉네임을 저장했어요');if(after)after();else render()}}
 
-const GSTEP=[['#fig','지도의 냉면그릇을 누르면<br>그 집 정보가 나와요'],['#addPlace','지금 계신 냉면집이 좋았다면<br>여기를 눌러 지도에 올려요'],['[data-t="log"]','다녀온 기록과 면달력은<br>나만 볼 수 있어요'],['[data-t="rank"]','맛있으면 그릇 하나!<br>그릇이 쌓이면 순위가 돼요']];
+const GSTEP=[[null,'안녕하세요 면사무소 면부장입니다<br>대동면지도 쓰는 법을 알려 드릴게요'],['#fig','지도의 냉면그릇을 누르면<br>그 집 정보가 나와요'],['#addPlace','지금 계신 냉면집이 좋았다면<br>여기를 눌러 지도에 올려요'],['[data-t="log"]','다녀온 기록과 면달력은<br>나만 볼 수 있어요'],['[data-t="rank"]','맛있으면 그릇 하나!<br>그릇이 쌓이면 순위가 돼요']];
 function guide(i=0){let g=$('#guide');if(!g){g=document.createElement('div');g.id='guide';g.innerHTML='<div class="hole"></div><div class="gbox"><img src="guide_aj.png?v=1" alt=""><div class="bub"><div class="gt"></div><div class="gnav"><button class="gs">건너뛰기</button><span class="gc"></span><button class="gn">다음</button></div></div></div>';document.body.appendChild(g);g.querySelector('.gs').onclick=()=>gEnd();}
- const [sel,txt]=GSTEP[i],el=$(sel);if(!el){return gEnd()}
- el.scrollIntoView({block:'center'});
- requestAnimationFrame(()=>{const r=el.getBoundingClientRect(),h=g.querySelector('.hole'),pd=8;Object.assign(h.style,{left:(r.left-pd)+'px',top:(r.top-pd)+'px',width:(r.width+pd*2)+'px',height:(r.height+pd*2)+'px'});
+ const [sel,txt]=GSTEP[i],el=sel?$(sel):null;if(sel&&!el){return gEnd()}
+ if(!el){const h=g.querySelector('.hole');Object.assign(h.style,{left:'50%',top:'50%',width:'0px',height:'0px'});g.querySelector('.gbox').style.top=(innerHeight/2-90)+'px'}else el.scrollIntoView({block:'center'});
+ if(el)requestAnimationFrame(()=>{const r=el.getBoundingClientRect(),h=g.querySelector('.hole'),pd=8;Object.assign(h.style,{left:(r.left-pd)+'px',top:(r.top-pd)+'px',width:(r.width+pd*2)+'px',height:(r.height+pd*2)+'px'});
   const box=g.querySelector('.gbox'),below=r.bottom+150<innerHeight;box.style.top=(below?r.bottom+pd+10:Math.max(10,r.top-pd-150))+'px'});
  g.querySelector('.gt').innerHTML=txt;g.querySelector('.gc').textContent=(i+1)+' / '+GSTEP.length;const n=g.querySelector('.gn');n.textContent=i===GSTEP.length-1?'시작하기':'다음';n.onclick=()=>i===GSTEP.length-1?gEnd():guide(i+1)}
 function gEnd(){const g=$('#guide');if(g)g.remove();try{localStorage.setItem('dm_guided','1')}catch(e){}scrollTo({top:0,behavior:'smooth'})}
