@@ -61,8 +61,8 @@ html,body{touch-action:pan-y;overscroll-behavior:none}
 .sptop{position:absolute;left:0;right:0;top:0;height:calc(env(safe-area-inset-top,0px) + 4.9vh);background:#0f1b52 url(pattern.jpg) left bottom/auto 100% repeat-x;z-index:1;pointer-events:none}
 .spcr{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom,0px) + 3.6vh);text-align:center;font-size:12px;line-height:1.12;letter-spacing:.04em;color:#8b8b8b;pointer-events:none}
 .sp{position:relative;width:min(100vw,calc(100dvh*1080/1678));line-height:0}.sp img{width:100%;height:auto;display:block;-webkit-mask-image:linear-gradient(transparent 0,#000 5%,#000 86%,transparent 100%);mask-image:linear-gradient(transparent 0,#000 5%,#000 86%,transparent 100%)}
-#spStart{position:absolute;left:50%;top:42.01%;transform:translate(-50%,-50%);width:62%;height:40px;min-height:40px;border-radius:999px;background:linear-gradient(90deg,#24385a,#1b2c48);color:#fff;font:700 clamp(17px,4.8vw,21px)/1 'Gowun Dodum','Pretendard Variable',sans-serif;letter-spacing:.5em;text-indent:.5em;box-shadow:0 6px 18px #1b2c4840;cursor:pointer;line-height:0}
-#spStart:active{transform:translate(-50%,-50%) scale(.97);background:#162540}
+#spStart{position:absolute;left:50%;top:42.01%;transform:translate(-50%,-50%);width:62%;height:40px;min-height:40px;border-radius:999px;background:url(wave_w.png?v=1) center/auto 64px repeat-x,linear-gradient(90deg,#24385a,#1b2c48);color:#fff;font:700 clamp(17px,4.8vw,21px)/1 'Gowun Dodum','Pretendard Variable',sans-serif;letter-spacing:.5em;text-indent:.5em;box-shadow:0 6px 18px #1b2c4840;cursor:pointer;line-height:0}
+#spStart:active{transform:translate(-50%,-50%) scale(.97);background:url(wave_w.png?v=1) center/auto 64px repeat-x,#162540}
 .hint{position:absolute;left:10px;right:10px;bottom:10px;background:var(--ink);color:var(--bg);padding:10px 14px;border-radius:12px;font-size:14px;display:none}
 .hint.on{display:flex;justify-content:space-between;align-items:center;gap:8px}.hint button{color:var(--bg);text-decoration:underline;min-height:32px}
 .tabs{display:flex;gap:6px;padding:16px max(4vw,16px) 6px;position:sticky;top:0;background:var(--bg);z-index:2}
