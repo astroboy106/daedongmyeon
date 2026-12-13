@@ -737,7 +737,7 @@ const nrm=s=>(s||'').replace(/\s+/g,'').replace(/본점$/,'').toLowerCase();
 function dist(a,b,c,d){const R=6371e3,r=Math.PI/180,x=(d-b)*r*Math.cos((a+c)/2*r),y=(c-a)*r;return Math.hypot(x,y)*R}
 function geoAddr(q){return new Promise(res=>{try{naver.maps.Service.geocode({query:q},(st,r)=>{try{const a=r.v2.addresses[0];if(!a)return res(null);res({lat:+a.y,lng:+a.x,a:(a.roadAddress||a.jibunAddress||q).replace(/^(서울특별시|부산광역시|인천광역시|대구광역시|광주광역시|대전광역시|울산광역시)/,m=>m.slice(0,2))})}catch(e){res(null)}})}catch(e){res(null)}})}
 function likeForm(){const L={n:'',ad:'',k:'',lat:null,lng:null,a:'',st:'wait'};
- const paint=()=>{openSheet(`<div class="lkh"><img src="like.png?v=1" alt=""><div><h2>난 좋았어!</h2><div class="sub">지금 있는 냉면집을 지도에 올려 주세요</div></div></div>
+ const paint=()=>{openSheet(`<div class="lkh"><img src="like.png?v=1" alt=""><div><h2>난 좋았어!</h2><div class="sub">지금 계신 냉면집을 지도에 올려 주세요</div></div></div>
  <div class="lkloc ${L.st==='ok'?'ok':L.st==='no'?'no':''}">● ${L.st==='ok'?'현재 위치 확인됨'+(L.a?' · '+esc(L.a):''):L.st==='no'?'위치를 확인할 수 없어요':'현재 위치 확인 중'}</div>
  <label class="f" for="lkn">면옥 이름</label><input class="in" id="lkn" value="${esc(L.n)}" placeholder="예: 을지면옥" maxlength="30">
  <label class="f" for="lka">면옥 주소</label><input class="in" id="lka" value="${esc(L.ad)}" placeholder="예: 서울 중구 을지로 118" maxlength="60"><div class="lkhint">주소 위치와 지금 위치가 50m 안이어야 올릴 수 있어요</div>
