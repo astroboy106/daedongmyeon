@@ -158,6 +158,8 @@ html.pwa .topband{height:calc(env(safe-area-inset-top,0px) + 22px)}
 .tabs button[role=tab]{border-width:2px;border-style:solid;border-color:light-dark(#9a9a9a,var(--line))}.tabs button[role=tab][aria-selected=true]{border-color:light-dark(#22304f,var(--ink))}
 
 .rkt button[aria-pressed=true]{background:light-dark(#1f1d1a,var(--ink));border-color:light-dark(#1f1d1a,var(--ink));color:light-dark(#fff,var(--bg))}.rkt button[aria-pressed=false]{background:light-dark(#d3d9e3,transparent)}
+
+.rkt button{border-radius:8px!important}.rkt button[aria-pressed=true]{background:light-dark(#1f1d1a,var(--ink))!important;border-color:light-dark(#1f1d1a,var(--ink))!important;color:light-dark(#fff,var(--bg))!important}.rkt button[aria-pressed=false]{background:light-dark(#d3d9e2,transparent)!important;border-color:light-dark(#d3d9e2,var(--line))!important}
 </style></head><body>
 <div id="gate" hidden></div><div id="intro" aria-hidden="true"><video id="introV" src="intro.mp4?v=8" muted playsinline webkit-playsinline preload="auto"></video><div class="spr" hidden></div><div class="tap">화면을 탭하면 입장</div></div>
 <div id="splash" role="dialog" aria-label="대동면지도 시작 화면"><div class="sptop" aria-hidden="true"></div><div class="sp"><img src="splash_t.jpg?v=3" alt="대동면지도 - 냉면 마니아들을 위한 맛집 탐방 여정"><button id="spStart">시작</button></div><div class="spcr">astroboy_zeOn presents<br>v<span style="margin-left:.13em">1.01</span></div></div>
