@@ -84,7 +84,7 @@ main{padding:6px max(4vw,16px) 60px;max-width:900px}
 .sheet.on{display:flex}
 .panel{background:var(--bg);width:min(640px,100%);max-height:92vh;overflow:auto;border-radius:20px 20px 0 0;padding:20px 18px 28px}
 .panel h2{font-size:28px}.sub{color:var(--soft);font-size:14px;margin:4px 0 12px}
-.links{display:flex;gap:8px;flex-wrap:nowrap;margin-bottom:8px}.links>a,.links>.btn{flex:1 1 0;min-width:0;padding:0 4px!important;white-space:nowrap;font-size:17px!important}
+.links{display:flex;gap:8px;flex-wrap:nowrap;margin-bottom:8px}.links .lnv{background:#03c75a;color:#fff;border-color:#03c75a}.links .lkk{background:#fee500;color:#191919;border-color:#fee500}.links>.btn{background:#d6d6d6;color:#1f1d1a;border-color:#d6d6d6}.links>a,.links>.btn{flex:1 1 0;min-width:0;padding:0 4px!important;white-space:nowrap;font-size:17px!important}
 .links a,.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--line);text-decoration:none;color:inherit;font-size:15px}
 .btn.pri{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:700}
 .btn.warn{color:var(--pink);border-color:var(--pink)}
@@ -641,7 +641,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeSheet();stopPi
 function openPlace(id){sel=id;draw();const p=allPlaces().find(x=>x.id===id);if(!p)return;const a=avg(id),V=pv(id),qn=encodeURIComponent(p.n+' '+p.a.split(' ').slice(0,2).join(' '));
  const box=$('#info');box.hidden=false;document.body.classList.add('sel');box.innerHTML=(`<div class="bar"><h2>${esc(p.n)}</h2><button class="btn" data-x>닫기</button></div><div class="sub">${KN(p.k)+' · '}${esc(p.a)}${a?` · 내 평균 ${a.toFixed(1)} (${V.length}회)`:' · 아직 안 가봄'}${(!p.ok&&!p.mine&&!POS[p.id]&&!p.geo)?' · <span style="color:#d9a441">위치 미확인</span>':''}</div>
  <div class="bowlrow"><button class="bowlbtn${BW().has(p.id)?' on':''}" data-bw><img src="${BOWL}" alt="">${BW().has(p.id)?'한 그릇 줬어요':'맛있었어! 한 그릇'}</button><span class="bwc"><b>${bowlCnt(p).toLocaleString()}</b> 그릇 · 발견 ${esc(p.liked?NICK():'대동면지도')}</span></div>
- <div class="links"><a href="https://map.naver.com/p/search/${qn}" target="_blank" rel="noopener">네이버 지도</a><a href="https://map.kakao.com/?q=${qn}" target="_blank" rel="noopener">카카오맵</a>${p.mine?`<button class="btn" data-ep>면옥 수정</button>`:`<button class="btn" data-mv>위치 고치기</button>`}</div>
+ <div class="links"><a class="lnv" href="https://map.naver.com/p/search/${qn}" target="_blank" rel="noopener">네이버 지도</a><a class="lkk" href="https://map.kakao.com/?q=${qn}" target="_blank" rel="noopener">카카오맵</a>${p.mine?`<button class="btn" data-ep>면옥 수정</button>`:`<button class="btn" data-mv>위치 고치기</button>`}</div>
  <button class="btn pri" style="width:100%" data-nv>+ 기록 추가</button>${V.map(vcard).join('')}`);
  box.querySelector('[data-x]').onclick=closeInfo;box.querySelector('[data-nv]').onclick=()=>visitForm({pid:id});
  box.querySelector('[data-bw]').onclick=()=>giveBowl(id);
