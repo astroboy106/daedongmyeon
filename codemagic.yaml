@@ -38,6 +38,7 @@ workflows:
           /usr/libexec/PlistBuddy -c "Add :NSCameraUsageDescription string '기록에 냉면 사진을 찍어 붙일 때 카메라를 사용해요'" $P
           /usr/libexec/PlistBuddy -c "Delete :ITSAppUsesNonExemptEncryption" $P || true
           /usr/libexec/PlistBuddy -c "Add :ITSAppUsesNonExemptEncryption bool false" $P
+          bash scripts/ios-scene.sh
       - name: 서명 설정
         script: xcode-project use-profiles
       - name: 빌드 번호
