@@ -475,7 +475,7 @@ const NBANK=offsetLine(RIVER,.62),SBANK=offsetLine(RIVER,-.62);
 ROADS.unshift({n:'강변북로',t:1,p:NBANK.slice(1,-1)},{n:'올림픽대로',t:1,p:SBANK.slice(1,-1)});
 let rq=0;function req(){if(!rq)rq=requestAnimationFrame(()=>{rq=0;draw()})}
 const T=(x,y,t,sz,fill,w,anc)=>`<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" font-size="${sz}" ${w?`font-weight="${w}"`:''} text-anchor="${anc||'middle'}" fill="${fill}" stroke="var(--land)" stroke-width="3" paint-order="stroke">${t}</text>`;
-const TILESOK=location.protocol.startsWith('http')&&!/localhost|127\.0/.test(location.hostname)||/tiles=1/.test(location.search);
+const TILESOK=location.protocol==='capacitor:'||location.protocol.startsWith('http')&&!/localhost|127\.0/.test(location.hostname)||/tiles=1/.test(location.search);
 const tileBox=document.getElementById('tiles'),tilePool=new Map();
 let NM=null,nmBox=null,snapT=0;
 window.navermap_authFailure=()=>{try{nmBox&&nmBox.remove()}catch(e){}NM=null;nmBox=null;svg.style.display='';toast('지도를 불러오지 못했어요');req()};
