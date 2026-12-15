@@ -9,6 +9,8 @@ workflows:
       ios_signing:
         distribution_type: app_store
         bundle_identifier: com.astroboy106.daedongmyeon
+      vars:
+        APP_STORE_APPLE_ID: 6847629221
       node: 20
       xcode: latest
       cocoapods: default
