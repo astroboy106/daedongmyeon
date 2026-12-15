@@ -41,9 +41,17 @@ workflows:
           N=$(app-store-connect get-latest-testflight-build-number "$APP_STORE_APPLE_ID" 2>/dev/null || echo 0)
           agvtool new-version -all $((${N:-0} + 1))
       - name: 빌드
-        script: xcode-project build-ipa --workspace ios/App/App.xcworkspace --scheme App
+        script: |
+          xcode-project build-ipa --workspace ios/App/App.xcworkspace --scheme App || {
+            echo "===== xcodebuild errors ====="
+            grep -h -E "error:|Error |requires|not found|No such|deployment target" /tmp/xcodebuild_logs/*.log | grep -v warning | head -60
+            echo "===== log tail ====="
+            tail -n 60 /tmp/xcodebuild_logs/*.log
+            exit 1
+          }
     artifacts:
       - build/ios/ipa/*.ipa
+      - /tmp/xcodebuild_logs/*.log
     publishing:
       app_store_connect:
         auth: integration
