@@ -38,7 +38,8 @@ workflows:
         script: |
           cd ios/App
           agvtool new-marketing-version 1.01
-          agvtool new-version -all $(($(app-store-connect get-latest-testflight-build-number "$APP_STORE_APPLE_ID") + 1))
+          N=$(app-store-connect get-latest-testflight-build-number "$APP_STORE_APPLE_ID" 2>/dev/null || echo 0)
+          agvtool new-version -all $((${N:-0} + 1))
       - name: 빌드
         script: xcode-project build-ipa --workspace ios/App/App.xcworkspace --scheme App
     artifacts:
