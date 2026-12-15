@@ -20,7 +20,13 @@ workflows:
       - name: iOS 프로젝트 생성
         script: |
           [ -d ios ] || npx cap add ios
+          # Xcode 27은 iOS 15.0 이상만 지원
+          sed -i '' "s/platform :ios, '[0-9.]*'/platform :ios, '15.0'/" ios/App/Podfile
+          sed -i '' 's/IPHONEOS_DEPLOYMENT_TARGET = [0-9.]*;/IPHONEOS_DEPLOYMENT_TARGET = 15.0;/g' ios/App/App.xcodeproj/project.pbxproj
           npx cap sync ios
+          sed -i '' 's/IPHONEOS_DEPLOYMENT_TARGET = [0-9.]*;/IPHONEOS_DEPLOYMENT_TARGET = 15.0;/g' ios/App/Pods/Pods.xcodeproj/project.pbxproj
+          grep -h "IPHONEOS_DEPLOYMENT_TARGET" ios/App/App.xcodeproj/project.pbxproj ios/App/Pods/Pods.xcodeproj/project.pbxproj | sort | uniq -c
+          grep "platform :ios" ios/App/Podfile
       - name: 권한 안내 문구
         script: |
           P=ios/App/App/Info.plist
