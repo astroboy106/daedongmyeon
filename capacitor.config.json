@@ -5,5 +5,9 @@
   "ios": {
     "contentInset": "never",
     "backgroundColor": "#f2f2f2"
+  },
+  "server": {
+    "url": "https://astroboy106.github.io/daedongmyeon/",
+    "errorPath": "offline.html"
   }
 }
