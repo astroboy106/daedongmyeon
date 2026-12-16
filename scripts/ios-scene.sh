@@ -18,3 +18,7 @@ $B -c "Print $K" $P
 A=ios/App/App/AppDelegate.swift
 grep -q "class SceneDelegate" $A || cat scripts/SceneDelegate.swift.txt >> $A
 tail -n 16 $A
+# 앱 아이콘: 홈 화면 아이콘과 동일 (1024 단일 크기)
+I=ios/App/App/Assets.xcassets/AppIcon.appiconset
+for f in $I/*.png; do cp resources/ios-icon-1024.png "$f"; done
+ls -la $I
