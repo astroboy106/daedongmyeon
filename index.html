@@ -27,7 +27,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer;border:0;background:none;min-height:44px;border-radius:10px}
 button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
 #muteB{margin-left:auto;width:36px;height:36px;border-radius:50%;border:1px solid #0002;background:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;color:#24385a}#muteB svg{width:18px;height:18px}
-header{padding:20px max(4vw,16px) 10px;display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{padding:calc(env(safe-area-inset-top,0px) + 20px) max(4vw,16px) 10px;display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap}
 header h1{font-size:34px}
 .stat{color:var(--soft);font-size:14px;white-space:nowrap}.stat b{color:var(--ink);font-size:20px;font-family:"Pretendard Variable",Pretendard,-apple-system,system-ui,sans-serif}
 .mapwrap{margin:0 max(4vw,16px);border-radius:16px;overflow:hidden;background:var(--land);position:relative}
@@ -65,7 +65,7 @@ html,body{touch-action:pan-y;overscroll-behavior:none}
 #spStart:active{transform:translate(-50%,-50%) scale(.97);background:url(wave_w.png?v=1) center/auto 64px repeat-x,#162540}
 .hint{position:absolute;left:10px;right:10px;bottom:10px;background:var(--ink);color:var(--bg);padding:10px 14px;border-radius:12px;font-size:14px;display:none}
 .hint.on{display:flex;justify-content:space-between;align-items:center;gap:8px}.hint button{color:var(--bg);text-decoration:underline;min-height:32px}
-.tabs{display:flex;gap:6px;padding:16px max(4vw,16px) 6px;position:sticky;top:0;background:var(--bg);z-index:2}
+.tabs{display:flex;gap:6px;padding:16px max(4vw,16px) 6px;position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);z-index:2}
 .tabs button{padding:0 16px;border:1px solid var(--line);border-radius:999px;font-size:15px}.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .tabs .add{margin-left:auto;color:var(--brass);border-color:var(--brass)}
 main{padding:6px max(4vw,16px) 60px;max-width:900px}
