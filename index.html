@@ -27,7 +27,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer;border:0;background:none;min-height:44px;border-radius:10px}
 button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
 #muteB{margin-left:auto;width:36px;height:36px;border-radius:50%;border:1px solid #0002;background:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;color:#24385a}#muteB svg{width:18px;height:18px}
-header{padding:calc(env(safe-area-inset-top,0px) + 20px) max(4vw,16px) 10px;display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap}
+body::before{content:"";position:fixed;left:0;right:0;top:0;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:3;pointer-events:none}header{padding:calc(env(safe-area-inset-top,0px) + 20px) max(4vw,16px) 10px;display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap}
 header h1{font-size:34px}
 .stat{color:var(--soft);font-size:14px;white-space:nowrap}.stat b{color:var(--ink);font-size:20px;font-family:"Pretendard Variable",Pretendard,-apple-system,system-ui,sans-serif}
 .mapwrap{margin:0 max(4vw,16px);border-radius:16px;overflow:hidden;background:var(--land);position:relative}
