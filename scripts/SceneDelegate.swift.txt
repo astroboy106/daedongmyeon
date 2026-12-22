@@ -5,6 +5,21 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
 
     func scene(_ scene: UIScene, willConnectTo session: UISceneSession, options connectionOptions: UIScene.ConnectionOptions) {
         guard scene is UIWindowScene else { return }
+        // 웹뷰가 준비되는 시점이 달라 몇 번 나눠서 적용
+        for d in [0.0, 0.3, 1.0, 2.5] {
+            DispatchQueue.main.asyncAfter(deadline: .now() + d) { [weak self] in self?.hideEdgeEffects() }
+        }
+    }
+
+    func sceneDidBecomeActive(_ scene: UIScene) { hideEdgeEffects() }
+
+    // iOS 26부터 상단·하단에 자동으로 생기는 스크롤 가장자리 흐림 끄기
+    private func hideEdgeEffects() {
+        guard let wv = (window?.rootViewController as? CAPBridgeViewController)?.webView else { return }
+        if #available(iOS 26.0, *) {
+            wv.scrollView.topEdgeEffect.isHidden = true
+            wv.scrollView.bottomEdgeEffect.isHidden = true
+        }
     }
 
     func scene(_ scene: UIScene, openURLContexts URLContexts: Set<UIOpenURLContext>) {
