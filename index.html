@@ -58,7 +58,7 @@ html,body{touch-action:pan-y;overscroll-behavior:none}
 #intro .spr{width:270px;height:280px;background:url(intro.png?v=1) 0 0/800% 100% no-repeat;image-rendering:auto}
 #splash{position:fixed;inset:0;z-index:60;background:#fff;display:flex;align-items:center;justify-content:center;transition:opacity .35s}
 #splash.out{opacity:0;pointer-events:none}#splash[hidden]{display:none}
-.sptop{position:absolute;left:0;right:0;top:0;height:calc(env(safe-area-inset-top,0px) + 4.9vh);background:#0f1b52 url(pattern.jpg) left bottom/auto 100% repeat-x;z-index:1;pointer-events:none}
+.sptop{--bh:min(14.02vw,64px);position:absolute;left:0;right:0;top:0;height:calc(env(safe-area-inset-top,0px) + var(--bh));background:url(pattern.jpg) left bottom/auto var(--bh) repeat-x,#000;z-index:1;pointer-events:none}
 .spcr{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom,0px) + 3.6vh);text-align:center;font-size:12px;line-height:1.12;letter-spacing:.04em;color:#8b8b8b;pointer-events:none}
 .sp{position:relative;width:min(100vw,calc(100dvh*1080/1678));line-height:0}.sp img{width:100%;height:auto;display:block;-webkit-mask-image:linear-gradient(transparent 0,#000 5%,#000 86%,transparent 100%);mask-image:linear-gradient(transparent 0,#000 5%,#000 86%,transparent 100%)}
 #spStart{position:absolute;left:50%;top:34.33%;transform:translate(-50%,-50%);width:62%;height:40px;min-height:40px;border-radius:999px;background:linear-gradient(90deg,#24385a,#1b2c48);overflow:hidden;isolation:isolate;color:#fff;font:700 clamp(17px,4.8vw,21px)/1 'Gowun Dodum','Pretendard Variable',sans-serif;letter-spacing:.5em;text-indent:.5em;box-shadow:0 6px 18px #1b2c4840;cursor:pointer;line-height:0}
