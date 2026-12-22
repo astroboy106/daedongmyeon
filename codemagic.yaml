@@ -32,6 +32,8 @@ workflows:
           P=ios/App/App/Info.plist
           /usr/libexec/PlistBuddy -c "Delete :NSLocationWhenInUseUsageDescription" $P || true
           /usr/libexec/PlistBuddy -c "Add :NSLocationWhenInUseUsageDescription string '지금 계신 냉면집을 지도에 올리고 가까운 면옥을 찾을 때 위치를 사용해요'" $P
+          /usr/libexec/PlistBuddy -c "Delete :NSLocationAlwaysAndWhenInUseUsageDescription" $P || true
+          /usr/libexec/PlistBuddy -c "Add :NSLocationAlwaysAndWhenInUseUsageDescription string '지금 계신 냉면집을 지도에 올리고 가까운 면옥을 찾을 때 위치를 사용해요'" $P
           /usr/libexec/PlistBuddy -c "Delete :NSPhotoLibraryUsageDescription" $P || true
           /usr/libexec/PlistBuddy -c "Add :NSPhotoLibraryUsageDescription string '기록에 냉면 사진을 붙일 때 사진을 사용해요'" $P
           /usr/libexec/PlistBuddy -c "Delete :NSCameraUsageDescription" $P || true
